@@ -1,0 +1,14 @@
+If id is present
+css-> tagname#id (or) #id
+
+If class attribute is present
+css-> tagname.class (or) .class
+
+write CsS based on any attribute
+CsS-> [attribute= 'value']
+
+write CSS with traverrsing from parent to child
+css-> parenttagname >> childtagname
+
+if needs to write the lacator based on text
+text=''

@@ -1,0 +1,111 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Mouse Double Click Action page
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:44:1
+
+# Error details
+
+```
+Error: locator.click: Target page, context or browser has been closed
+Call log:
+  - waiting for getByText('right click me').first()
+
+    at DemoApplicationPage.Mouse_Right_Click_OR_Context_Click_Action (D:\PlaywrightAutomation\pageobjects\DemoApplicationPage.js:40:61)
+    at D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:60:31
+```
+
+# Test source
+
+```ts
+   1 | const { expect } = require('@playwright/test');
+   2 |
+   3 | class DemoApplicationPage {
+   4 |
+   5 |     constructor(page) {
+   6 |         this.page = page;
+   7 |         this.Mouse_Hover_Desktops = page.locator("text='Desktops'");
+   8 |         this.Mouse_Hover_Mac = page.locator("text='Mac (1)'");
+   9 |         this.Mouse_Hover_Tab = page.getByRole('button', { name: 'Point Me' });
+  10 |         this.Mouse_Hover_Laptop = page.locator("text='Laptops'");
+  11 |         this.Mouse_Hover_SpiceClub = page.locator("text='SpiceClub'");
+  12 |         this.Mouse_Hover_Benefits = page.locator("text='Benefits'");
+  13 |         this.Right_Click_Me_Hover = page.getByText('right click me');
+  14 |         this.Copy_Text_DBClick = page.getByRole('button', { name: 'Copy Text' });
+  15 |         this.field2 = page.locator('#field2');
+  16 |         this.SourceElemet = page.locator('#draggable');
+  17 |         this.TargetElemet = page.locator('#droppable');
+  18 |
+  19 |
+  20 |     }
+  21 |
+  22 |     async MouseHoverFunction() {
+  23 |         console.log('User is on Mouse Hover feild')
+  24 |         // await this.Mouse_Hover_Desktops.first().hover();
+  25 |         //await this.Mouse_Hover_Mac.first().click();
+  26 |         // await this.Mouse_Hover_SpiceClub.first().hover();
+  27 |         // await this.Mouse_Hover_Benefits.first().click();
+  28 |
+  29 |         await this.Mouse_Hover_Tab.first().hover();
+  30 |         await this.Mouse_Hover_Laptop.first().click();
+  31 |         await this.page.pause();
+  32 |         console.log('Mouse Hover activity is completed')
+  33 |     }
+  34 |
+  35 |     async Mouse_Right_Click_OR_Context_Click_Action() {
+  36 |         console.log(' User is on Mouse Right Click/Context Click Action page ');
+  37 |         // await this.Right_Click_Me_Hover.first().click({ button: 'right' });
+  38 |         await this.page.getByText('right click me').first().click({ button: 'right' });
+  39 |         await this.page.pause();
+> 40 |         console.log(' Mouse Right Click/Context Click Action completed ');
+     |                                                             ^ Error: locator.click: Target page, context or browser has been closed
+  41 |
+  42 |     }
+  43 |
+  44 |     async Mouse_Double_Click_Action() {
+  45 |         console.log('User is on Mouse Double Click Action page');
+  46 |         await this.Copy_Text_DBClick.dblclick();
+  47 |         await this.page.pause();
+  48 |         await expect(this.field2).toHaveText('Hello World!');
+  49 |         console.log('Mouse Double Click Action  completed');
+  50 |
+  51 |
+  52 |     }
+  53 |
+  54 |     async Mouse_Drag_And_Drop_Action() {
+  55 |         console.log('user is on Drag and Drop action page');
+  56 |         // await this.SourceElemet.dragTo(this.TargetElemet);
+  57 |
+  58 |         await this.SourceElemet.hover();
+  59 |         await this.page.mouse.down();
+  60 |         await this.TargetElemet.hover();
+  61 |         await this.page.mouse.up();
+  62 |         await this.page.pause();
+  63 |         console.log('user is on Drag and Drop action compleed');
+  64 |
+  65 |     }
+  66 |
+  67 |     async Alert_With_OK() {
+  68 |         console.log('Simple Alert test ');
+  69 |         //Enabling dialog window handler
+  70 |         this.page.on('dialog', async dialog => {
+  71 |             expect(dialog.type()).toContain('alert');
+  72 |             expect(dialog.message()).toContain('I am an alert box!');
+  73 |             await dialog.accept();
+  74 |         })
+  75 |
+  76 |         await this.page.click(getByRole('button', { name: 'Simple Alert' }));
+  77 |         //await this.page.click("(//button[normalize-space()='Simple Alert'])[1]");
+  78 |         console.log('Simple Alert test completed');
+  79 |
+  80 |     }
+  81 |
+  82 | }
+  83 |
+  84 | module.exports = { DemoApplicationPage };
+```

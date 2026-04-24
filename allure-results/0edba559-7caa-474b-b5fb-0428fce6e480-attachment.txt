@@ -1,0 +1,7 @@
+Page Title: Automation Testing Practice
+User is on Home tab
+Home text content: Home
+Home tab Title validation successfully completed
+User is on Static Web Table
+Number of Rows:  7
+Number of Columns:  4

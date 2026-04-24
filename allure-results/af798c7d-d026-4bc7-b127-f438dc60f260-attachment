@@ -1,0 +1,80 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: locator.check: Error: strict mode violation: getByRole('radio', { name: 'Male' }) resolved to 2 elements:
+    1) <input id="male" type="radio" value="male" name="gender" class="form-check-input"/> aka getByRole('radio', { name: 'Male', exact: true })
+    2) <input id="female" type="radio" name="gender" value="female" class="form-check-input"/> aka getByRole('radio', { name: 'Female' })
+
+Call log:
+  - waiting for getByRole('radio', { name: 'Male' })
+
+    at AutomationTestingPracticeHomePage.GUIElementsValidations (D:\PlaywrightAutomation\pageobjects\AutomationTestingPracticeHomePage.js:35:60)
+```
+
+# Test source
+
+```ts
+   1 | const{ test, expect } = require('@playwright/test');
+   2 |
+   3 |
+   4 | class AutomationTestingPracticeHomePage{
+   5 |
+   6 |     constructor(page)
+   7 |     {
+   8 |         this.page = page;
+   9 |         this.Home_Link =  page.getByRole('listitem').getByRole("link", {name: 'Home'}).first();
+  10 |         this.Title_Locator = page.locator('title').first();
+  11 |         this.Name_Input = page.getByPlaceholder('Enter Name');
+  12 |         this.Email_Input = page.getByPlaceholder('Enter EMail');
+  13 |         this.Phone_Input = page.getByPlaceholder('Enter Phone');
+  14 |         this.Gender_Male = page.getByRole('radio', {name: 'male'}).first();
+  15 |        
+  16 |
+  17 |     }
+  18 |     async HometabTitlevalidation(){
+  19 |         console.log('User click on Home tab');
+  20 |         await this.Home_Link.click();
+  21 |         const title = await this.Title_Locator.textContent();
+  22 |         console.log("Udemy Courses title of the page: " + title);
+  23 |         await expect(this.page).toHaveTitle('Automation Testing Practice');
+  24 |         console.log('User click on Home tab successfully');
+  25 |     }
+  26 |
+  27 |
+  28 |     async GUIElementsValidations()
+  29 |     {
+  30 |         console.log('User enter GUI Elements information')
+  31 |         await this.Name_Input.fill('Amitava Chakraborty');
+  32 |         await this.Email_Input.fill('Amitava2testing@gmail.com');
+  33 |         await this.Phone_Input.fill('+91 9876543210');
+  34 |         //await this.Gender_Male.check();
+> 35 |         await this.page.getByRole('radio', {name: 'Male'}).check();
+     |                                                            ^ Error: locator.check: Error: strict mode violation: getByRole('radio', { name: 'Male' }) resolved to 2 elements:
+  36 |
+  37 |         console.log('User enter GUI Elements information successfully');
+  38 |
+  39 |         this.page.pause();
+  40 |     }
+  41 |
+  42 |
+  43 |
+  44 |
+  45 |
+  46 |
+  47 |
+  48 |
+  49 | }
+  50 |
+  51 | module.exports = { AutomationTestingPracticeHomePage };
+```

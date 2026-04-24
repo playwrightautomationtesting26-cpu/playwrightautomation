@@ -1,0 +1,77 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: getByRole('listitem').getByRole('link', { name: 'Home' }) resolved to 2 elements:
+    1) <a href="http://testautomationpractice.blogspot.com/">Home</a> aka locator('#PageList2').getByRole('link', { name: 'Home' })
+    2) <a href="http://testautomationpractice.blogspot.com/">Home</a> aka locator('#PageList1').getByRole('link', { name: 'Home' })
+
+Call log:
+  - waiting for getByRole('listitem').getByRole('link', { name: 'Home' })
+
+    at AutomationTestingPracticeUdemyCoursesPage.HometabTitlevalidation (D:\PlaywrightAutomation\pageobjects\AutomationTestingPracticeUdemyCoursesPage.js:22:30)
+    at D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:19:53
+```
+
+# Test source
+
+```ts
+   1 | const{ test, expect } = require('@playwright/test');
+   2 |
+   3 |
+   4 | class AutomationTestingPracticeUdemyCoursesPage{
+   5 |
+   6 |     constructor(page)
+   7 |     {
+   8 |         this.page = page;
+   9 |         this.UdemyCourses_Link =  page.getByRole('listitem').getByRole('a',{name: 'Udemy Courses'});
+  10 |         this.Home_Link =  page.getByRole('listitem').getByRole("link", { name: 'Home' });
+  11 |         this.UdemyCourses_Link =  page.getByRole('listitem').getByRole("link", { name: 'Udemy Courses' });
+  12 |         this.Title_Locator = page.locator('title').first();
+  13 |         this.Name_Input = page.getByPlaceholder('Enter Name');
+  14 |         this.Email_Input = page.getByPlaceholder('Enter EMail');
+  15 |         this.Phone_Input = page.getByPlaceholder('Enter Phone');
+  16 |         this.Gender_Male = page.getByLabel('Male')
+  17 |        
+  18 |
+  19 |     }
+  20 |     async HometabTitlevalidation(){
+  21 |         console.log('User click on Home tab');
+> 22 |         await this.Home_Link.click();
+     |                              ^ Error: locator.click: Error: strict mode violation: getByRole('listitem').getByRole('link', { name: 'Home' }) resolved to 2 elements:
+  23 |         const title = await this.Title_Locator.textContent();
+  24 |         console.log("Udemy Courses title of the page: " + title);
+  25 |         await expect(this.page).toHaveTitle('Automation Testing Practice');
+  26 |         console.log('User clicked on Home tab successfully');
+  27 |     }
+  28 |     async GUIElementsValidations()
+  29 |     {
+  30 |         await this.Name_Input.fill('Amitava Chakraborty');
+  31 |         await this.Email_Input.fill('Amitava2testing@gmail.com');
+  32 |         await this.Phone_Input.fill('+91 9876543210');
+  33 |         await this.Gender_Male.check();
+  34 |     }
+  35 |
+  36 |     async UdemyCoursestabTitlevalidation(){
+  37 |         console.log('User click on Udemy Courses tab');
+  38 |         await this.UdemyCourses_Link.click();
+  39 |         const title = await this.Title_Locator.textContent();
+  40 |         console.log("Udemy Courses title of the page: " + title);
+  41 |         await expect(this.page).toHaveTitle('SDET-QA: Udemy Courses');
+  42 |         console.log('User clicked on Udemy Courses tab successfully');
+  43 |     }
+  44 |
+  45 | }
+  46 |
+  47 | module.exports = { AutomationTestingPracticeUdemyCoursesPage };
+```

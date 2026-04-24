@@ -1,0 +1,6 @@
+Page Title: Automation Testing Practice
+User is on Mouse Hover feild
+ User is on Mouse Right Click/Context Click Action page 
+User is on Mouse Double Click Action page
+user is on Drag and Drop action page
+Simple Alert test 

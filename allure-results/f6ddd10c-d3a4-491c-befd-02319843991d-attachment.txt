@@ -1,0 +1,29 @@
+Title of the page: Let's Shop
+User login successfully
+[ 'ZARA COAT 3', 'ADIDAS ORIGINAL', 'IPHONE 13 PRO' ]
+3
+For loop started
+For loop started
+For loop end
+product added to Cart: ADIDAS ORIGINAL
+User click on Cart tab
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 94205,
+  [Symbol(trigger_async_id_symbol)]: 93780,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 94973,
+  [Symbol(trigger_async_id_symbol)]: 94266,
+  [Symbol(kResourceStore)]: undefined
+}
+locator('h3:has-text(\'ADIDAS ORIGINAL\')')
+ADIDAS ORIGINAL
+User click on Checkout button
+3
+ British Indian Ocean Territory
+ India
+ | 67d54015c019fb1ad6276059 | 
+2

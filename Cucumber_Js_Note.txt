@@ -1,0 +1,39 @@
+-----------------------------------cucumber-js------------------------------------------
+
+URL: https://github.com/cucumber/cucumber-js?tab=readme-ov-file
+
+1. Install-> npm install @cucumber/cucumber
+2. click on extension option on left panel --> install cucumber plugins
+3. for execution: npx cucumber-js --exit
+4. Run specific feature file: npx cucumber-js features/ErrorValidations.feature  --exit
+5. Run specific scenarion using tags: npx cucumber-js tags='@Regression' --exit
+6. For parallel execution: npx cucumber-js features/Ecommerce.feature --parallel 2 --exit  
+	[parallel 2 = 2 scenarios will execute paralley]
+7. HTML report generate: npx cucumber-js features/Ecommerce.feature --parallel 2 --exit --format html:cucumber-report.html
+8. Retry  flaky scenario (e.g. failing 10% of the time for some reason): npx cucumber-js tags='@Regression' --retry 1 --exit --format html:cucumber-report.html
+
+
+-----------------Run Playwright Tests in parallel on Azure Cloud-Hosted browser with CI/CD Integration-------------------------
+1.Account creation:  https://portal.azure.com/#home
+2. click on Create a resource link
+3. search playwright --> click on Microsoft Playwright Testing(Preview)
+4. Azure playwright steps: https://learn.microsoft.com/en-us/azure/playwright-testing/quickstart-run-end-to-end-tests?tabs=playwrightcli&pivots=playwright-test-runner
+5. https://playwright.microsoft.com/workspaces
+6
+
+
+
+-----------------------------JavaScript Questions--------------------------------------------
+
+00:21 - Can a JavaScript object hold a function as a property? Explain with an example.
+03:28 - What are anonymous functions in JavaScript? Define their syntax and implementation.
+07:22 - What is the difference between var, const, and let? Explain with an example.
+16:26 - Where are the push, pop, slice, shift, and unshift methods used when accessing array elements?
+23:19 - Is JavaScript Asynchronous? Prove with an example. 
+27:53 - What are callback functions in JavaScript?
+38:09 - What are promises in JavaScript? Explain the difference between callback functions and promises with an example.
+49:15 - Create an inheritance relationship between a parent and child class. Invoke the parent constructor from the child class. Create main.js to call parent class methods from a child class object.
+55:21 - From the above code, explain how the super and these keywords help achieve the solution.
+01:00:05 - What is the difference between == and ===?
+01:03:32 - What is the difference between null and undefined in JavaScript?
+01:06:36 - A classic programming interview question that involves using array methods (filter, map, reduce), and JavaScript objects.

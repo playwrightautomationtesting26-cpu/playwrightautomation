@@ -1,0 +1,4 @@
+Page Title: Frames - Web Automation Test
+User is on Frames - Web Automation Test
+Number of Frames:  7
+User Frames - Web Automation Test completed 

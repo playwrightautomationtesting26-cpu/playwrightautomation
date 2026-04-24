@@ -1,0 +1,148 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Frames - Web Automation Test
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:68:1
+
+# Error details
+
+```
+Error: locator.check: Clicking the checkbox did not change its state
+Call log:
+  - waiting for locator('//*[@id=\'i6\']/div[3]/div')
+    - locator resolved to <div class="AB7Lab Id5V1">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+    - navigations have finished
+
+    at DemoApplicationPage.Handle_Inner_Nested_Frame_Test (D:\PlaywrightAutomation\pageobjects\DemoApplicationPage.js:152:66)
+    at D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:83:3
+```
+
+# Test source
+
+```ts
+   52 |         // await expect(this.Field_Text).toHaveText('Hello World!');
+   53 |         console.log('Mouse Double Click Action  completed');
+   54 |     }
+   55 |
+   56 |     async Mouse_Drag_And_Drop_Action() {
+   57 |         console.log('user is on Drag and Drop action page');
+   58 |         // await this.SourceElemet.dragTo(this.TargetElemet);
+   59 |
+   60 |         await this.SourceElemet.hover();
+   61 |         await this.page.mouse.down();
+   62 |         await this.TargetElemet.hover();
+   63 |         await this.page.mouse.up();
+   64 |         await this.page.pause();
+   65 |         console.log('user is on Drag and Drop action compleed');
+   66 |
+   67 |     }
+   68 |
+   69 |     async Simple_Alert_With_OK() {
+   70 |         console.log('Simple Alert test ');
+   71 |         //Enabling dialog window handler
+   72 |         this.page.on('dialog', async dialog => {
+   73 |             expect(dialog.type()).toContain('alert');
+   74 |             expect(dialog.message()).toContain('I am an alert box!');
+   75 |             console.log("Alert message: ", dialog.message());
+   76 |             await this.page.pause();
+   77 |             await dialog.accept();
+   78 |         })
+   79 |
+   80 |         await this.Simple_Alert_Button.click();
+   81 |         console.log('Simple Alert test completed');
+   82 |
+   83 |         await this.page.wa
+   84 |
+   85 |     }
+   86 |
+   87 |     async Confirmation_Alert_With_OK() {
+   88 |         console.log('Confirmation Alert test ');
+   89 |         //Enabling dialog window handler
+   90 |         this.page.on('dialog', async dialog => {
+   91 |             expect(dialog.type()).toContain('confirm');
+   92 |             expect(dialog.message()).toContain('Press a button!');
+   93 |             console.log("Alert message: ", dialog.message());
+   94 |             await this.page.pause();
+   95 |             await dialog.accept(); // Close by using Ok button
+   96 |             // await dialog.dismiss(); // Close by using Cancel button
+   97 |         })
+   98 |
+   99 |         await this.Confirmation_Alert_Button.click();
+  100 |         console.log('Confirmation Alert test completed');
+  101 |     }
+  102 |
+  103 |     async Prompt_Alert_With_OK() {
+  104 |         console.log('Prompt Alert test ');
+  105 |         //Enabling dialog window handler
+  106 |         this.page.on('dialog', async dialog => {
+  107 |             expect(dialog.type()).toContain('prompt');
+  108 |             expect(dialog.message()).toContain('Please enter your name:');
+  109 |             console.log("Alert message: ", dialog.message());
+  110 |             //expect(dialog.defaultValue().toContain('Harry Potter'));
+  111 |             await this.page.pause();
+  112 |             await dialog.accept('Amitava'); // Close by using Ok button
+  113 |             // await dialog.dismiss(); // Close by using Cancel button
+  114 |         })
+  115 |
+  116 |         await this.Prompt_Alert_Button.click();
+  117 |         await expect(this.page.locator('#demo')).toHaveText('Hello Amitava! How are you today?');
+  118 |         console.log('Prompt Alert test completed');
+  119 |     }
+  120 |
+  121 |     async Frames_Web_Automation_Test() {
+  122 |         console.log('User is on Frames - Web Automation Test');
+  123 |         const allFrames = await this.page.frames();
+  124 |         console.log('Number of Frames: ', allFrames.length);
+  125 |
+  126 |         // Approach 1: Using name or url
+  127 |         //const varName = await this.page.frame('name');
+  128 |         // const Frame_1 = await this.page.frame({ url: 'https://ui.vision/demo/webtest/frames/frame_1.html' });
+  129 |         // await Frame_1.fill("[name='mytext1']", 'Hello');
+  130 |
+  131 |         // Approach 2: Using frameLocator
+  132 |         // Locate element inside frame
+  133 |         const Frame_1_Input = await this.page.frameLocator("[src='frame_1.html']").locator("[name='mytext1']");
+  134 |         await Frame_1_Input.fill('John');
+  135 |
+  136 |         console.log('User Frames - Web Automation Test completed ');
+  137 |
+  138 |     }
+  139 |
+  140 |     async Handle_Inner_Nested_Frame_Test() {
+  141 |         console.log('User is on Handle Inner/Nested Frames Test page');
+  142 |         const allFrames = await this.page.frames();
+  143 |         console.log('Number of Frames: ', allFrames.length);
+  144 |
+  145 |         // Approach 1: Using name or url
+  146 |         const Frame_3 = await this.page.frame({ url: 'https://ui.vision/demo/webtest/frames/frame_3.html' });
+  147 |         await Frame_3.locator("[name='mytext3']").fill('Welcome');
+  148 |
+  149 |         //Nested Frame
+  150 |         const childFrames = await Frame_3.childFrames();
+  151 |         console.log('Number of Child Frames: ', childFrames.length);
+> 152 |         await childFrames[0].locator("//*[@id='i6']/div[3]/div").check();
+      |                                                                  ^ Error: locator.check: Clicking the checkbox did not change its state
+  153 |
+  154 |
+  155 |
+  156 |         console.log('User Handle Inner/Nested Frames Test completed ');
+  157 |
+  158 |     }
+  159 |
+  160 | }
+  161 |
+  162 | module.exports = { DemoApplicationPage };
+```

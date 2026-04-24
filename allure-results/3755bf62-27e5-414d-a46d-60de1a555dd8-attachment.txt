@@ -1,0 +1,4 @@
+Page Title: Automation Testing Practice
+User is on Home tab
+User enter GUI Elements information
+Home text content: Home

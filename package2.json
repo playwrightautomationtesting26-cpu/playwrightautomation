@@ -1,0 +1,23 @@
+{
+  "name": "playwrightautomation",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "webTests": "npx playwright test --grep @web",
+    "e2eTests": "npx playwright test --grep @e2e"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.13.0",
+    "allure-playwright": "^3.2.0",
+    "playwright-core": "^1.51.0",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

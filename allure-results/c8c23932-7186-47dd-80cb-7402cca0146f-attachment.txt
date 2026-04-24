@@ -1,0 +1,11 @@
+Page Title: Automation Testing Practice
+User is on Home tab
+Home text content: Home
+Home tab Title validation successfully completed
+ User is on Pagination Web Table
+Number of Columns:  4
+Number of Rows:  5
+1
+Smartphone
+$10.99
+

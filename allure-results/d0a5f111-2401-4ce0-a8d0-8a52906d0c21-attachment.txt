@@ -1,0 +1,6 @@
+Page Title: Automation Testing Practice
+User is on Home tab
+Home text content: Home
+Home tab Title validation successfully completed
+User is on Mouse Hover feild
+Mouse Hover activity is completed

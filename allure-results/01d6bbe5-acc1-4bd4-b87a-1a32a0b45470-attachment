@@ -1,0 +1,63 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_ABORTED at https://testautomationpractice.blogspot.com/
+Call log:
+  - navigating to "https://testautomationpractice.blogspot.com/", waiting until "load"
+
+    at D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:13:16
+```
+
+# Test source
+
+```ts
+   1 | const{ test, expect } = require('@playwright/test');
+   2 | const { POManager } = require('../pageobjects/POManager');
+   3 |
+   4 | test('Automation Testing Practice ', async ({browser})=>{
+   5 |     
+   6 |     const context = await browser.newContext();
+   7 |     const page = await context.newPage();
+   8 |
+   9 |     const poManager = new POManager(page);
+  10 |
+  11 |     const automationTestingPracticeHomePage = poManager.getAutomationTestingPracticeHomePage()
+  12 |
+> 13 |     await page.goto('https://testautomationpractice.blogspot.com/');
+     |                ^ Error: page.goto: net::ERR_ABORTED at https://testautomationpractice.blogspot.com/
+  14 |     console.log("Page Title: " + await page.title());
+  15 |     await expect(page).toHaveTitle('Automation Testing Practice');
+  16 |
+  17 |     await page.waitForLoadState('networkidle');
+  18 |
+  19 |     await automationTestingPracticeHomePage.HometabTitlevalidation();
+  20 |     await automationTestingPracticeHomePage.GUIElementsValidations();
+  21 |     await automationTestingPracticeHomePage.Calendar_Date_PickerValition();
+  22 |
+  23 |
+  24 |
+  25 |
+  26 |
+  27 |
+  28 |
+  29 |
+  30 |
+  31 |
+  32 |     //const automationTestingPracticeUdemyCoursesPage = poManager.getautomationTestingPracticeUdemyCoursesPage()
+  33 |     //await automationTestingPracticeUdemyCoursesPage.HometabTitlevalidation();
+  34 |
+  35 |
+  36 |
+  37 | });
+```

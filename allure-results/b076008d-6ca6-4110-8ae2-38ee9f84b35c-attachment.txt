@@ -1,0 +1,152 @@
+Page Title: Automation Testing Practice
+User is on Home tab
+Home text content: Home
+Home tab Title validation successfully completed
+User is on Static Web Table
+Number of Rows:  7
+Number of Columns:  4
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 12015,
+  [Symbol(trigger_async_id_symbol)]: 11677,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 12743,
+  [Symbol(trigger_async_id_symbol)]: 12077,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 13466,
+  [Symbol(trigger_async_id_symbol)]: 12805,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 14191,
+  [Symbol(trigger_async_id_symbol)]: 13528,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 15648,
+  [Symbol(trigger_async_id_symbol)]: 15312,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 16373,
+  [Symbol(trigger_async_id_symbol)]: 15710,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 17079,
+  [Symbol(trigger_async_id_symbol)]: 16435,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 17841,
+  [Symbol(trigger_async_id_symbol)]: 17141,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 19305,
+  [Symbol(trigger_async_id_symbol)]: 18968,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 20029,
+  [Symbol(trigger_async_id_symbol)]: 19367,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 20749,
+  [Symbol(trigger_async_id_symbol)]: 20091,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 21471,
+  [Symbol(trigger_async_id_symbol)]: 20811,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 22929,
+  [Symbol(trigger_async_id_symbol)]: 22592,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 23654,
+  [Symbol(trigger_async_id_symbol)]: 22991,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 24379,
+  [Symbol(trigger_async_id_symbol)]: 23716,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 25102,
+  [Symbol(trigger_async_id_symbol)]: 24441,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 26563,
+  [Symbol(trigger_async_id_symbol)]: 26226,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 27288,
+  [Symbol(trigger_async_id_symbol)]: 26625,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 28012,
+  [Symbol(trigger_async_id_symbol)]: 27350,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 28734,
+  [Symbol(trigger_async_id_symbol)]: 28074,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 30193,
+  [Symbol(trigger_async_id_symbol)]: 29856,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 30918,
+  [Symbol(trigger_async_id_symbol)]: 30255,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 31641,
+  [Symbol(trigger_async_id_symbol)]: 30980,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 32363,
+  [Symbol(trigger_async_id_symbol)]: 31703,
+  [Symbol(kResourceStore)]: undefined
+}
+User selected Static Web Table data

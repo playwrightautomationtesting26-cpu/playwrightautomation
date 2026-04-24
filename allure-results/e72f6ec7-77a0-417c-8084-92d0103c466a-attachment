@@ -1,0 +1,149 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: locator('.hasDatepicker') resolved to 2 elements:
+    1) <input type="text" id="datepicker" class="hasDatepicker"/> aka locator('#datepicker')
+    2) <input type="text" id="txtDate" name="SelectedDate" readonly="readonly" class="hasDatepicker"/> aka locator('#txtDate')
+
+Call log:
+  - waiting for locator('.hasDatepicker')
+
+    at AutomationTestingPracticeHomePage.Calendar_Date_Picker1Valition (D:\PlaywrightAutomation\pageobjects\AutomationTestingPracticeHomePage.js:65:33)
+    at D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:21:45
+```
+
+# Test source
+
+```ts
+   1 | const { expect } = require('@playwright/test');
+   2 |
+   3 |
+   4 | class AutomationTestingPracticeHomePage {
+   5 |
+   6 |
+   7 |     constructor(page) {
+   8 |         this.page = page;
+   9 |         //this.Home_Link =  page.getByRole('listitem').getByRole("link", {name: 'Home'});
+   10 |         this.Home_Link = page.getByRole("link", { name: 'Home' });
+   11 |         this.Name_Input = page.getByPlaceholder('Enter Name');
+   12 |         this.Email_Input = page.getByPlaceholder('Enter EMail');
+   13 |         this.Phone_Input = page.getByPlaceholder('Enter Phone');
+   14 |         // this.Gender_Male = page.getByLabel('radio', { name: 'Male' });
+   15 |         this.Gender_Male = page.locator("text='Male'");
+   16 |         //this.Days_Sunday = page.getByLabel('checkbox', { name: 'Sunday' });
+   17 |         this.Days_Sunday = page.locator("text='Sunday'");
+   18 |         this.Country_DD = page.getByLabel('Country:');
+   19 |         this.DatePickerField = page.locator("[name = 'SelectedDate']");
+   20 |         this.YearValue = page.getByLabel('Select year');
+   21 |         this.Datepicker_Year = page.locator('.ui-datepicker-year');
+   22 |         this.MonthValue = page.getByLabel('Select month');
+   23 |         this.Datepicker_Month = page.locator('.ui-datepicker-month');
+   24 |         this.Start_Date = page.getByPlaceholder('Start Date');
+   25 |         this.End_Date = page.getByPlaceholder('End Date');
+   26 |         this.Datepicker_1 = page.locator('.hasDatepicker');
+   27 |         //a[text()='5']
+   28 |
+   29 |     }
+   30 |     async HometabTitlevalidation() {
+   31 |         console.log('User is on Home tab');
+   32 |         const HomeTextContent = await this.Home_Link.first().textContent();
+   33 |         console.log("Home text content: " + HomeTextContent);
+   34 |         await expect(this.Home_Link.first()).toHaveText('Home');
+   35 |         console.log('Home tab Title validation successfully completed');
+   36 |     }
+   37 |
+   38 |
+   39 |     async GUIElementsValidations() {
+   40 |         console.log('User enter GUI Elements information')
+   41 |         await this.Name_Input.fill("");
+   42 |         await this.Name_Input.fill('Amitava Chakraborty');
+   43 |
+   44 |         await this.Email_Input.fill("");
+   45 |         await this.Email_Input.fill('Amitava2testing@gmail.com');
+   46 |
+   47 |         await this.Phone_Input.fill("");
+   48 |         await this.Phone_Input.fill('9876543210');
+   49 |
+   50 |         await this.Gender_Male.click();
+   51 |         //await this.Gender_Male.first().click();
+   52 |
+   53 |         await this.Days_Sunday.check();
+   54 |
+   55 |         await this.page.getByLabel('Country:').selectOption('India');
+   56 |         //await this.Country_DD.selectOption("India");
+   57 |
+   58 |         console.log('User enter GUI Elements information successfully');
+   59 |
+   60 |     }
+   61 |
+   62 |     async Calendar_Date_Picker1Valition() {
+   63 |         console.log('User click on Date Picker 1 option');
+   64 |
+>  65 |         await this.Datepicker_1.click();
+      |                                 ^ Error: locator.click: Error: strict mode violation: locator('.hasDatepicker') resolved to 2 elements:
+   66 |         await this.Datepicker_1.fill("");
+   67 |         await this.Start_Date.fill('18/9/2001');
+   68 |
+   69 |         console.log('User selected Date Picker 1 option successfully');
+   70 |
+   71 |     }
+   72 |
+   73 |     async Calendar_Date_Picker2Valition() {
+   74 |         console.log('User click on Date Picker 2 option');
+   75 |         const mm = '9';
+   76 |         const dd = '11';
+   77 |         const yy = '2017';
+   78 |         const expected_Date = [dd, mm, yy];
+   79 |
+   80 |         await this.DatePickerField.click();
+   81 |         //await this.Datepicker_Year.click();
+   82 |         await this.page.getByLabel('Select year').selectOption(yy);
+   83 |
+   84 |         await this.Datepicker_Month.click();
+   85 |         await this.page.getByLabel('Select month').selectOption(mm);
+   86 |         // await this.MonthValue.selectOption(mm);
+   87 |
+   88 |         await this.page.locator(".ui-datepicker-calendar tbody tr td a[data-date='" + dd + "']").click();
+   89 |
+   90 |         console.log('User selected Date Picker 2 option successfully');
+   91 |         console.log(expected_Date);
+   92 |
+   93 |
+   94 |
+   95 |     }
+   96 |
+   97 |     async Calendar_Date_Picker3Valition() {
+   98 |         console.log('User satrted Date Picker 3: (Select a Date Range)');
+   99 |
+  100 |         await this.Start_Date.click();
+  101 |         await this.Start_Date.fill("");
+  102 |         await this.Start_Date.fill('11-9-2001');
+  103 |
+  104 |         await this.End_Date.click();
+  105 |         await this.End_Date.fill("");
+  106 |         await this.End_Date.fill('12-10-2002');
+  107 |
+  108 |         console.log('User Ended Date Picker 3: (Select a Date Range)');
+  109 |
+  110 |     }
+  111 |
+  112 |
+  113 |
+  114 |
+  115 |
+  116 |
+  117 | }
+  118 |
+  119 | module.exports = { AutomationTestingPracticeHomePage };
+```

@@ -1,0 +1,46 @@
+Q. Lunch a browser instance -- P-0
+Q.- What is Playwright? --- P-1
+Q.- Why Playwright? --- P-1
+Q.- Playwright's Advanced Features? --- P-1
+Q.- Assertions --- P-4 & 5
+Q.- Top 5 Error in Playwright? --- P-6
+Q.- Dialog /PopUP --- P-7
+Q.  iFrame -- P-8
+Q.  Hover/ MouseHover -- P-9
+Q. Pages or Windows -- P-10
+Q. Download -- P-12
+Q. Upload -- P-13
+Q. fill/type -- P-14
+Q. Screenshot -- p-15
+Q. Page load -- p-15
+Q. Drop Down -- p-15
+Q. RadioButton -- p-15
+Q. Child window -- p-15 & 16
+Q. For loop use -- p-16
+Q. Using Test Hooks -- p-17 & 18
+Q. Auto Selected Input Field -- p-19
+Q. Web Table -- p-21
+Q. Execute Custom script -- p-22
+Q. Debug Js Code -- p-23
+Q. LOg Each and Every Steps details -- p-23
+Q. Route -- p-23
+Q. Retries -- p-23
+Q. Serial and Parallel Mode -- p-24
+Q. Tag -- p-24
+Q. Skip -- p-24
+Q. Headless Browser -- p-24
+Q. HTML Report -- p-25
+Q. Allure Report -- p-25
+Q. Built In Report -- p-26
+
+
+ 
+
+Q.- Locators?
+
+
+
+
+Q. Calendar validation video is need check again
+Q. How multi select operation is possible in playwrigh
+

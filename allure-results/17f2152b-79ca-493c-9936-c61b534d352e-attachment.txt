@@ -1,0 +1,6 @@
+Page Title: Automation Testing Practice
+User is on Mouse Hover feild
+Mouse Hover activity is completed
+Simple Alert test 
+I am an alert box!
+Simple Alert test completed

@@ -1,0 +1,74 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Mouse Right Click/Context Click Action page
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:24:1
+
+# Error details
+
+```
+Error: Timed out 9000ms waiting for expect(locator).toHaveTitle(expected)
+
+Locator: locator(':root')
+Expected string: "SpiceJet - Flight Booking for Domestic and International, Cheap Air Tickets"
+Received string: "jQuery contextMenu (2.x)"
+Call log:
+  - expect.toHaveTitle with timeout 9000ms
+  - waiting for locator(':root')
+    12 × locator resolved to <html>…</html>
+       - unexpected value "jQuery contextMenu (2.x)"
+
+    at D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:35:24
+```
+
+# Test source
+
+```ts
+   1 | const { test, expect } = require('@playwright/test');
+   2 | const { POManager } = require('../pageobjects/POManager');
+   3 |
+   4 | // test('Demo Open Cart Home Page', async ({ browser }) => {
+   5 |
+   6 | //     const context = await browser.newContext();
+   7 | //     const page = await context.newPage();
+   8 |
+   9 | //     const poManager = new POManager(page);
+  10 |
+  11 | //     const demoOpenCartHomePage = poManager.getDemoOpenCartHomePage();
+  12 |
+  13 | //     //await page.goto('https://demo.opencart.com/');
+  14 | //     await page.goto('https://www.spicejet.com/')
+  15 | //     console.log("Page Title: " + await page.title());
+  16 | //     await expect(page).toHaveTitle('SpiceJet - Flight Booking for Domestic and International, Cheap Air Tickets');
+  17 |
+  18 | //     await page.waitForLoadState('load');
+  19 |     
+  20 |
+  21 | //     demoOpenCartHomePage.MouseHoverFunction();
+  22 | // })
+  23 |
+  24 | test('Mouse Right Click/Context Click Action page', async ({ browser }) => {
+  25 |
+  26 |     const context = await browser.newContext();
+  27 |     const page = await context.newPage();
+  28 |
+  29 |     const poManager = new POManager(page);
+  30 |
+  31 |     const demoApplicationPage = poManager.getDemoApplicationPage();
+  32 |
+  33 |     await page.goto('https://swisnl.github.io/jQuery-contextMenu/demo.html');
+  34 |     console.log("Page Title: " + await page.title());
+> 35 |     await expect(page).toHaveTitle('SpiceJet - Flight Booking for Domestic and International, Cheap Air Tickets');
+     |                        ^ Error: Timed out 9000ms waiting for expect(locator).toHaveTitle(expected)
+  36 |
+  37 |     await page.waitForLoadState('load');
+  38 |     
+  39 |
+  40 |     demoApplicationPage.Mouse_Right_Click_OR_Context_Click_Action();
+  41 | })
+```

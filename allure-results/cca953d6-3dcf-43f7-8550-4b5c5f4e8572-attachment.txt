@@ -1,0 +1,6 @@
+Page Title: Automation Testing Practice
+User is on Mouse Hover feild
+Mouse Hover activity is completed
+Prompt Alert test 
+Alert message:  Please enter your name:
+Prompt Alert test completed

@@ -1,0 +1,4 @@
+Page Title: Automation Testing Practice
+User click on Home tab
+Udemy Courses title of the page: Automation Testing Practice
+User clicked on Home tab successfully

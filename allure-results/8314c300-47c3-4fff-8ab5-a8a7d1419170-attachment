@@ -1,0 +1,132 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Client App Playwright Test Valid User IPHONE 13 PRO
+- Location: D:\PlaywrightAutomation\tests\ClientAppPO.spec.js:9:1
+
+# Error details
+
+```
+Error: page.goto: Test timeout of 90000ms exceeded.
+Call log:
+  - navigating to "https://rahulshettyacademy.com/client/", waiting until "load"
+
+    at D:\PlaywrightAutomation\tests\ClientAppPO.spec.js:14:16
+```
+
+# Page snapshot
+
+```yaml
+- banner:
+  - text: Ecom
+  - link " dummywebsite@rahulshettyacademy.com"
+  - link ""
+  - link ""
+  - link ""
+  - link ""
+- heading "We Make Your Shopping Simple" [level=3]
+- heading "Practice Website for Rahul Shetty Academy Students" [level=1]:
+  - text: Practice Website for
+  - emphasis: Rahul Shetty Academy
+  - text: Students
+- link "Register"
+- paragraph: Register to sign in with your personal account
+- heading "Log in" [level=1]
+- text: Email
+- textbox "email@example.com"
+- text: Password
+- textbox "enter your passsword"
+- button "Login"
+- link "Forgot password?"
+- paragraph: Don't have an account? Register here
+- heading "Why People Choose Us?" [level=1]
+- text: 
+- heading "3546540" [level=1]
+- paragraph: Successfull Orders
+- text: 
+- heading "37653" [level=1]
+- paragraph: Customers
+- text: 
+- heading "3243" [level=1]
+- paragraph: Sellers
+- text: 
+- heading "4500+" [level=1]
+- paragraph: Daily Orders
+- text: 
+- heading "500+" [level=1]
+- paragraph: Daily New Customer Joining
+```
+
+# Test source
+
+```ts
+   1 | const {test,expect} = require('@playwright/test');
+   2 | const{customtest} = require('../utils/test-base');
+   3 | const { POManager } = require('../pageobjects/POManager');
+   4 | //Json -> string ->js object
+   5 | const dataset = JSON.parse(JSON.stringify(require('../utils/PlaceOrderTestData.json')));
+   6 |
+   7 | for(const data of dataset)
+   8 | {
+   9 | test(`Client App Playwright Test Valid User ${data.productName}`, {tag: ['@e2e','@Web']}, async ({ page }) => {
+  10 |     
+  11 |     const poManager = new POManager(page);
+  12 |
+  13 |     const loginPage = poManager.getLoginPage();
+> 14 |     await page.goto("https://rahulshettyacademy.com/client/");
+     |                ^ Error: page.goto: Test timeout of 90000ms exceeded.
+  15 |     //await loginPage.goTo(); // not working
+  16 |     console.log("Title of the page: " + await page.title());
+  17 |     await expect(page).toHaveTitle("Let's Shop");
+  18 |     await loginPage.validLogin(data.userEmail, data.passsword);
+  19 |
+  20 |     const dashBoardPage = poManager.getDashBoardPage();
+  21 |     await dashBoardPage.searchProductAddCart(data.productName);
+  22 |     await dashBoardPage.navigateToCart();
+  23 |
+  24 |
+  25 |     const cartPage = poManager.getCartPage();
+  26 |     await cartPage.verifyProductIsDisplayed(data.productName);
+  27 |     await cartPage.checkout();
+  28 |
+  29 |     const orderReviewPage = poManager.getOrderReviewPage();
+  30 |     await orderReviewPage.searchCountryAndSelect("ind","India");
+  31 |     const orderId = await orderReviewPage.submitAndGetOrderId();
+  32 |     console.log(orderId);
+  33 |
+  34 |     await dashBoardPage.navigateToorders();
+  35 |     const orderHistoryPage = poManager.getOrderHistoryPage();
+  36 |     await orderHistoryPage.searchOrderAndSelect(orderId);
+  37 |     expect(orderId.includes(await orderHistoryPage.getOrderId())).toBeTruthy();
+  38 |
+  39 |   
+  40 | });
+  41 | }
+  42 |
+  43 | customtest('Client App Playwright Test Valid User', {tag: ['@e2e','@Web']}, async ({ page,testDataForOrder}) => {
+  44 |     
+  45 |     const poManager = new POManager(page);
+  46 |
+  47 |     const loginPage = poManager.getLoginPage();
+  48 |     await page.goto("https://rahulshettyacademy.com/client/");
+  49 |     //await loginPage.goTo(); // not working
+  50 |     console.log("Title of the page: " + await page.title());
+  51 |     await expect(page).toHaveTitle("Let's Shop");
+  52 |     await loginPage.validLogin(testDataForOrder.userEmail, testDataForOrder.passsword);
+  53 |
+  54 |     const dashBoardPage = poManager.getDashBoardPage();
+  55 |     await dashBoardPage.searchProductAddCart(testDataForOrder.productName);
+  56 |     await dashBoardPage.navigateToCart();
+  57 |
+  58 |
+  59 |     const cartPage = poManager.getCartPage();
+  60 |     await cartPage.verifyProductIsDisplayed(testDataForOrder.productName);
+  61 |     await cartPage.checkout();
+  62 |
+  63 | });
+```

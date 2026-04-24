@@ -1,0 +1,2 @@
+Page Title: Automation Testing Practice
+User click on Home tab

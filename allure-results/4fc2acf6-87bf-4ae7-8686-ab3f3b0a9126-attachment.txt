@@ -1,0 +1,5 @@
+Page Title: Automation Testing Practice
+user is on Drag and Drop action page
+user is on Drag and Drop action compleed
+Simple Alert test 
+Simple Alert test completed

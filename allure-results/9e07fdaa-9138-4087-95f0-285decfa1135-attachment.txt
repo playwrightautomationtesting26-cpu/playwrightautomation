@@ -1,0 +1,2 @@
+Page Title: Automation Testing Practice
+User is on Mouse Double Click Action page

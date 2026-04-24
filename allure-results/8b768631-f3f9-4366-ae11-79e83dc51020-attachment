@@ -1,0 +1,137 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: locator.click: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('[text=\'Laptops\']')
+
+    at AutomationTestingPracticeHomePage.Mouse_Hover (D:\PlaywrightAutomation\pageobjects\AutomationTestingPracticeHomePage.js:212:39)
+    at D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:28:5
+```
+
+# Test source
+
+```ts
+  112 |
+  113 |     async Pagination_Web_Table() {
+  114 |         console.log(' User is on Pagination Web Table');
+  115 |         const table = await this.page.locator('#productTable');
+  116 |
+  117 |         // 1) Total number of Rows and Columns
+  118 |         const Columns = await table.locator('thead tr th');
+  119 |         console.log('Number of Columns: ', await Columns.count());
+  120 |
+  121 |         const Rows = await table.locator('tbody tr');
+  122 |         console.log('Number of Rows: ', await Rows.count());
+  123 |
+  124 |         // 2) Select checkbox for product 4
+  125 |         // const matchedRows = this.Rows.filter({
+  126 |         //     has: this.page.locator('td'),
+  127 |         //     hasText: 'Smartwatch'
+  128 |         // })
+  129 |         // this.matchedRows.locator('input').check();
+  130 |         // await this.page.pause();
+  131 |
+  132 |         //3) Select multiple products by re-usable function 
+  133 |         //await this.selectProducts(Rows, 'Tablet');
+  134 |         //await this.selectProducts(Rows, 'Laptop');
+  135 |         //await this.page.pause();
+  136 |
+  137 |
+  138 |         //4) Print all the products details using loop
+  139 |         // for (let i = 0; i < await Rows.count(); i++) {
+  140 |
+  141 |         //     const Row = Rows.nth(i);
+  142 |         //     const cell = Row.locator('td');
+  143 |
+  144 |         //     for (let j = 0; j < await cell.count() - 1; j++) {
+  145 |         //         console.log(await cell.nth(j).textContent());
+  146 |         //     }
+  147 |         // }
+  148 |
+  149 |         //5) Read data from all the pages in the Table
+  150 |         const pages = await this.page.locator('.pagination li a');
+  151 |         console.log('Number of pages in the Table: ', await pages.count());
+  152 |         for (let p = 0; p < await pages.count(); p++) {
+  153 |             if (p > 0) {
+  154 |                 await pages.nth(p).click();
+  155 |             }
+  156 |
+  157 |             for (let i = 0; i < await Rows.count(); i++) {
+  158 |                 const Row = Rows.nth(i);
+  159 |                 const cell = Row.locator('td');
+  160 |                 for (let j = 0; j < await cell.count() - 1; j++) {
+  161 |                     console.log(await cell.nth(j).textContent());
+  162 |                 }
+  163 |             }
+  164 |             await this.page.pause();
+  165 |         }
+  166 |
+  167 |         console.log('User selcted data on Pagination Web Table');
+  168 |
+  169 |     }
+  170 |
+  171 |     async selectProducts(Rows, name) {
+  172 |         const matchedRows = await Rows.filter({
+  173 |             has: this.page.locator('td'),
+  174 |             hasText: name
+  175 |         })
+  176 |         await matchedRows.locator('input').check();
+  177 |
+  178 |     }
+  179 |
+  180 |     async Static_Web_Table() {
+  181 |
+  182 |         console.log('User is on Static Web Table');
+  183 |         const Table = await this.page.locator("[name='BookTable']");
+  184 |
+  185 |         const Rows = Table.locator('tbody tr');
+  186 |         console.log('Number of Rows: ', await Rows.count());
+  187 |
+  188 |         const Columns = Table.locator('tbody th');
+  189 |         console.log('Number of Columns: ', await Columns.count())
+  190 |
+  191 |         for (let i = 0; i < await Rows.count(); i++) {
+  192 |             const Row = await Rows.nth(i);
+  193 |             const Cell = Row.locator('td');
+  194 |             for (let j = 0; j < await Cell.count(); j++) {
+  195 |                 const CellText = await Cell.nth(j).textContent();
+  196 |                 console.log(CellText);
+  197 |             }
+  198 |         }
+  199 |     
+  200 |         expect(await Rows.filter({
+  201 |             has: this.page.locator('td'),
+  202 |             hasText:'Javascript'
+  203 |         })).toBeTruthy();
+  204 |     
+  205 |         console.log('User selected Static Web Table data');
+  206 |     }
+  207 |     
+  208 |     async Mouse_Hover(){
+  209 |         console.log('User is on Mouse Hover feild')
+  210 |         await this.page.pause();
+  211 |         await this.Mouse_Hover_Tab.hover();
+> 212 |         await this.Mouse_Hover_Laptop.click();
+      |                                       ^ Error: locator.click: Target page, context or browser has been closed
+  213 |
+  214 |
+  215 |         console.log('Mouse Hover activity is completed')
+  216 |
+  217 |     }
+  218 |
+  219 | }
+  220 |
+  221 | module.exports = { AutomationTestingPracticeHomePage };
+```

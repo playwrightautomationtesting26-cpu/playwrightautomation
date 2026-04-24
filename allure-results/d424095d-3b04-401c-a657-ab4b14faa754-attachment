@@ -1,0 +1,146 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Mouse Hover Action page
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:44:1
+
+# Error details
+
+```
+Error: expect(received).toContain(expected) // indexOf
+
+Expected substring: "Prompt"
+Received string:    "prompt"
+    at Page.<anonymous> (D:\PlaywrightAutomation\pageobjects\DemoApplicationPage.js:108:35)
+```
+
+# Test source
+
+```ts
+   8 |         this.Mouse_Hover_Mac = page.locator("text='Mac (1)'");
+   9 |         this.Mouse_Hover_Tab = page.getByRole('button', { name: 'Point Me' });
+   10 |         this.Mouse_Hover_Laptop = page.locator("text='Laptops'");
+   11 |         this.Mouse_Hover_SpiceClub = page.locator("text='SpiceClub'");
+   12 |         this.Mouse_Hover_Benefits = page.locator("text='Benefits'");
+   13 |         this.Right_Click_Me_Hover = page.getByText('right click me');
+   14 |         this.Copy_Text_DBClick = page.getByRole('button', { name: 'Copy Text' });
+   15 |         this.Field_Text = page.locator('#field2');
+   16 |         this.SourceElemet = page.locator('#draggable');
+   17 |         this.TargetElemet = page.locator('#droppable');
+   18 |         this.Simple_Alert_Button = page.getByRole('button', { name: 'Simple Alert' });
+   19 |         ////button[normalize-space()='Simple Alert'])[1];
+   20 |         this.Confirmation_Alert_Button = page.getByRole('button', { name: 'Confirmation Alert' });
+   21 |         this.Prompt_Alert_Button = page.getByRole('button', { name: 'Prompt Alert' });
+   22 |
+   23 |     }
+   24 |
+   25 |     async MouseHoverFunction() {
+   26 |         console.log('User is on Mouse Hover feild')
+   27 |         // await this.Mouse_Hover_Desktops.first().hover();
+   28 |         //await this.Mouse_Hover_Mac.first().click();
+   29 |         // await this.Mouse_Hover_SpiceClub.first().hover();
+   30 |         // await this.Mouse_Hover_Benefits.first().click();
+   31 |
+   32 |         await this.Mouse_Hover_Tab.first().hover();
+   33 |         await this.Mouse_Hover_Laptop.first().click();
+   34 |         await this.page.pause();
+   35 |         console.log('Mouse Hover activity is completed')
+   36 |     }
+   37 |
+   38 |     async Mouse_Right_Click_OR_Context_Click_Action() {
+   39 |         console.log(' User is on Mouse Right Click/Context Click Action page ');
+   40 |         // await this.Right_Click_Me_Hover.first().click({ button: 'right' });
+   41 |         await this.page.getByText('right click me').first().click({ button: 'right' });
+   42 |         await this.page.pause();
+   43 |         console.log(' Mouse Right Click/Context Click Action completed ');
+   44 |
+   45 |     }
+   46 |
+   47 |     async Mouse_Double_Click_Action() {
+   48 |         console.log('User is on Mouse Double Click Action page');
+   49 |         await this.Copy_Text_DBClick.dblclick();
+   50 |         await this.page.pause();
+   51 |         // await expect(this.Field_Text).toHaveText('Hello World!');
+   52 |         console.log('Mouse Double Click Action  completed');
+   53 |     }
+   54 |
+   55 |     async Mouse_Drag_And_Drop_Action() {
+   56 |         console.log('user is on Drag and Drop action page');
+   57 |         // await this.SourceElemet.dragTo(this.TargetElemet);
+   58 |
+   59 |         await this.SourceElemet.hover();
+   60 |         await this.page.mouse.down();
+   61 |         await this.TargetElemet.hover();
+   62 |         await this.page.mouse.up();
+   63 |         await this.page.pause();
+   64 |         console.log('user is on Drag and Drop action compleed');
+   65 |
+   66 |     }
+   67 |
+   68 |     async Simple_Alert_With_OK() {
+   69 |         console.log('Simple Alert test ');
+   70 |         //Enabling dialog window handler
+   71 |         this.page.on('dialog', async dialog => {
+   72 |             expect(dialog.type()).toContain('alert');
+   73 |             expect(dialog.message()).toContain('I am an alert box!');
+   74 |             console.log("Alert message: ", dialog.message());
+   75 |             await this.page.pause();
+   76 |             await dialog.accept();
+   77 |         })
+   78 |
+   79 |         await this.Simple_Alert_Button.click();
+   80 |         console.log('Simple Alert test completed');
+   81 |
+   82 |         await this.page.wa
+   83 |
+   84 |     }
+   85 |
+   86 |     async Confirmation_Alert_With_OK() {
+   87 |         console.log('Confirmation Alert test ');
+   88 |         //Enabling dialog window handler
+   89 |         this.page.on('dialog', async dialog => {
+   90 |             expect(dialog.type()).toContain('confirm');
+   91 |             expect(dialog.message()).toContain('Press a button!');
+   92 |             console.log("Alert message: ", dialog.message());
+   93 |             await this.page.pause();
+   94 |             await dialog.accept(); // Close by using Ok button
+   95 |            // await dialog.dismiss(); // Close by using Cancel button
+   96 |         })
+   97 |
+   98 |         await this.Confirmation_Alert_Button.click();
+   99 |         console.log('Confirmation Alert test completed');
+  100 |         await this.page
+  101 |
+  102 |     }
+  103 |
+  104 |     async Prompt_Alert_With_OK() {
+  105 |         console.log('Prompt Alert test ');
+  106 |         //Enabling dialog window handler
+  107 |         this.page.on('dialog', async dialog => {
+> 108 |             expect(dialog.type()).toContain('Prompt');
+      |                                   ^ Error: expect(received).toContain(expected) // indexOf
+  109 |             expect(dialog.message()).toContain('Please enter your name:');
+  110 |             console.log("Alert message: ", dialog.message());
+  111 |             expect(dialog.defaultValue().toContain('Harry Potter'));
+  112 |             await this.page.pause();
+  113 |             await dialog.accept('Amitava'); // Close by using Ok button
+  114 |            // await dialog.dismiss(); // Close by using Cancel button
+  115 |         })
+  116 |
+  117 |         await this.Prompt_Alert_Button.click();
+  118 |         await expect(this.page.locator('#demo')).toHaveText('Hello Amitava! How are you today?');
+  119 |         console.log('Prompt Alert test completed');
+  120 |         await this.page
+  121 |
+  122 |     }
+  123 |
+  124 |
+  125 | }
+  126 |
+  127 | module.exports = { DemoApplicationPage };
+```

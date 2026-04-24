@@ -1,0 +1,141 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Playwright with Javascript | Assertions
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:142:1
+
+# Error details
+
+```
+Error: Timed out 9000ms waiting for expect(locator).toHaveText(expected)
+
+Locator: locator('.page-title h1')
+Expected string: "Reg"
+Received string: "Register"
+Call log:
+  - expect.toHaveText with timeout 9000ms
+  - waiting for locator('.page-title h1')
+    12 × locator resolved to <h1>Register</h1>
+       - unexpected value "Register"
+
+    at D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:172:53
+```
+
+# Test source
+
+```ts
+   72 |
+   73 |   const poManager = new POManager(page);
+   74 |
+   75 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+   76 |
+   77 |   await page.goto('https://ui.vision/demo/webtest/frames/');
+   78 |   console.log("Page Title: " + await page.title());
+   79 |   await expect(page).toHaveTitle('Frames - Web Automation Test');
+   80 |
+   81 |   await page.waitForLoadState('networkidle');
+   82 |
+   83 |   await demoApplicationPage.Handle_Inner_Nested_Frame_Test()
+   84 |
+   85 | })
+   86 |
+   87 | test.skip(' Handle Multiple Pages/Windows | Browser Context |', async ({ browser }) => {
+   88 |
+   89 |   const context = await browser.newContext();
+   90 |   const page1 = await context.newPage();
+   91 |   const page2 = await context.newPage();
+   92 |
+   93 |   const allPages = context.pages();
+   94 |   console.log('No of pagese created: ', allPages.length);
+   95 |
+   96 |   const poManager = new POManager(page1);
+   97 |
+   98 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+   99 |
+  100 |   await page1.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+  101 |   console.log("Page Title: " + await page1.title());
+  102 |   await expect(page1).toHaveTitle('OrangeHRM');
+  103 |
+  104 |   await page2.goto('https://www.orangehrm.com/');
+  105 |   console.log("Page Title: " + await page2.title());
+  106 |   await expect(page2).toHaveTitle('Human Resources Management Software | OrangeHRM HR Software ');
+  107 |
+  108 |   await page1.waitForLoadState('networkidle');
+  109 |
+  110 |   await demoApplicationPage.Handle_Multiple_Pages_Test()
+  111 |
+  112 | })
+  113 |
+  114 | test.skip(' Handle Multiple Pages OR Windows | Browser Context |', async ({ browser }) => {
+  115 |
+  116 |   const context = await browser.newContext();
+  117 |   const page = await context.newPage();
+  118 |
+  119 |   const poManager = new POManager(page);
+  120 |
+  121 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+  122 |
+  123 |   await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+  124 |   console.log("Page Title: " + await page.title());
+  125 |   await expect(page).toHaveTitle('OrangeHRM');
+  126 |
+  127 |   await page.waitForLoadState('networkidle');
+  128 |
+  129 |   const pagePromise = context.waitForEvent('page');
+  130 |   await page.locator("//a[normalize-space()='OrangeHRM, Inc']").click();
+  131 |
+  132 |   const newPage = await pagePromise;
+  133 |   console.log("Page Title: " + await newPage.title());
+  134 |   await expect(newPage).toHaveTitle('Human Resources Management Software | OrangeHRM HR Software ');
+  135 |
+  136 |   await page.pause();
+  137 |
+  138 |   await demoApplicationPage.Handle_Multiple_Pages_Test()
+  139 |
+  140 | })
+  141 |
+  142 | test('Playwright with Javascript | Assertions', async ({ browser }) => {
+  143 |
+  144 |   const context = await browser.newContext();
+  145 |   const page = await context.newPage();
+  146 |
+  147 |   const poManager = new POManager(page);
+  148 |
+  149 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+  150 |
+  151 |   await page.goto('https://demo.nopcommerce.com/register?returnUrl=%2F');
+  152 |
+  153 |   //9)	expect(page).toHaveTitle()                            Page has title
+  154 |   console.log("Page Title: " + await page.title());
+  155 |   await expect(page).toHaveTitle('nopCommerce demo store. Register');
+  156 |
+  157 |   //10)	expect(page).toHaveURL()                              Page has URL
+  158 |   await expect(page).toHaveURL('https://demo.nopcommerce.com/register?returnUrl=%2F');
+  159 |
+  160 |   //3)	expect(locator).toBeVisible()                        Element is visible
+  161 |   const LogoElement = await page.locator('.header-logo');
+  162 |   await expect(LogoElement).toBeVisible();
+  163 |
+  164 |   //5)	expect(locator).toHaveAttribute()              Element has attribute
+  165 |   const RegisterButton = await page.locator('#register-button')
+  166 |   await expect(RegisterButton).toHaveAttribute('type','submit');
+  167 |
+  168 |   // 7)	expect(locator).toHaveText()             Element matches text   // Check Full text
+  169 |   await expect(await page.locator('.page-title h1')).toHaveText('Register');
+  170 |
+  171 |   // 4)	expect(locator).toContainText()         Element contains text   // Check Partial text
+> 172 |  await expect(await page.locator('.page-title h1')).toHaveText('Reg');
+      |                                                     ^ Error: Timed out 9000ms waiting for expect(locator).toHaveText(expected)
+  173 |
+  174 |
+  175 |   await page.waitForLoadState('networkidle');
+  176 |
+  177 |
+  178 |
+  179 | })
+```

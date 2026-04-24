@@ -1,0 +1,4 @@
+Page Title: Frames - Web Automation Test
+User is on Handle Inner/Nested Frames Test page
+Number of Frames:  7
+Number of Child Frames:  1

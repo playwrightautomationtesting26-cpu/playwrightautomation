@@ -1,0 +1,135 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: locator.fill: Error: Malformed value
+Call log:
+  - waiting for getByPlaceholder('Start Date')
+    - locator resolved to <input type="date" id="start-date" placeholder="Start Date"/>
+    - fill("11-09-2001")
+  - attempting fill action
+    - waiting for element to be visible, enabled and editable
+
+    at AutomationTestingPracticeHomePage.Calendar_Date_PickerValition (D:\PlaywrightAutomation\pageobjects\AutomationTestingPracticeHomePage.js:86:31)
+    at D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:21:5
+```
+
+# Test source
+
+```ts
+   1 | const { expect } = require('@playwright/test');
+   2 |
+   3 |
+   4 | class AutomationTestingPracticeHomePage {
+   5 |
+   6 |
+   7 |     constructor(page) {
+   8 |         this.page = page;
+   9 |         //this.Home_Link =  page.getByRole('listitem').getByRole("link", {name: 'Home'});
+   10 |         this.Home_Link = page.getByRole("link", { name: 'Home' });
+   11 |         this.Name_Input = page.getByPlaceholder('Enter Name');
+   12 |         this.Email_Input = page.getByPlaceholder('Enter EMail');
+   13 |         this.Phone_Input = page.getByPlaceholder('Enter Phone');
+   14 |         // this.Gender_Male = page.getByLabel('radio', { name: 'Male' });
+   15 |         this.Gender_Male = page.locator("text='Male'");
+   16 |         //this.Days_Sunday = page.getByLabel('checkbox', { name: 'Sunday' });
+   17 |         this.Days_Sunday = page.locator("text='Sunday'");
+   18 |         this.Country_DD = page.getByLabel('Country:');
+   19 |         this.DatePickerField = page.locator("[name = 'SelectedDate']");
+   20 |         this.YearValue = page.getByLabel('Select year');
+   21 |         this.Datepicker_Year = page.locator('.ui-datepicker-year');
+   22 |         this.MonthValue = page.getByLabel('Select month');
+   23 |         this.Datepicker_Month = page.locator('.ui-datepicker-month');
+   24 |         this.Start_Date = page.getByPlaceholder('Start Date');
+   25 |         this.End_Date = page.getByPlaceholder('End Date');
+   26 |         //a[text()='5']
+   27 |
+   28 |     }
+   29 |     async HometabTitlevalidation() {
+   30 |         console.log('User is on Home tab');
+   31 |         const HomeTextContent = await this.Home_Link.first().textContent();
+   32 |         console.log("Home text content: " + HomeTextContent);
+   33 |         await expect(this.Home_Link.first()).toHaveText('Home');
+   34 |         console.log('Home tab Title validation successfully completed');
+   35 |     }
+   36 |
+   37 |
+   38 |     async GUIElementsValidations() {
+   39 |         console.log('User enter GUI Elements information')
+   40 |         await this.Name_Input.fill("");
+   41 |         await this.Name_Input.fill('Amitava Chakraborty');
+   42 |
+   43 |         await this.Email_Input.fill("");
+   44 |         await this.Email_Input.fill('Amitava2testing@gmail.com');
+   45 |
+   46 |         await this.Phone_Input.fill("");
+   47 |         await this.Phone_Input.fill('9876543210');
+   48 |
+   49 |         await this.Gender_Male.click();
+   50 |         //await this.Gender_Male.first().click();
+   51 |
+   52 |         await this.Days_Sunday.check();
+   53 |
+   54 |         await this.page.getByLabel('Country:').selectOption('India');
+   55 |         //await this.Country_DD.selectOption("India");
+   56 |
+   57 |         console.log('User enter GUI Elements information successfully');
+   58 |
+   59 |     }
+   60 |
+   61 |     async Calendar_Date_PickerValition() {
+   62 |         console.log('User click on Date Picker 2 option');
+   63 |         const mm = '9';
+   64 |         const dd = '11';
+   65 |         const yy = '2017';
+   66 |         const expected_Date = [dd, mm, yy];
+   67 |
+   68 |         await this.DatePickerField.click();
+   69 |         //await this.Datepicker_Year.click();
+   70 |         await this.page.getByLabel('Select year').selectOption(yy);
+   71 |
+   72 |         await this.Datepicker_Month.click();
+   73 |         await this.page.getByLabel('Select month').selectOption(mm);
+   74 |         // await this.MonthValue.selectOption(mm);
+   75 |
+   76 |         await this.page.locator(".ui-datepicker-calendar tbody tr td a[data-date='" + dd + "']").click();
+   77 |
+   78 |         console.log('User selected Date Picker 2 option successfully');
+   79 |         console.log(expected_Date);
+   80 |
+   81 |
+   82 |
+   83 |         console.log('User satrted Date Picker 3: (Select a Date Range)');
+   84 |
+   85 |         await this.Start_Date.fill("");
+>  86 |         await this.Start_Date.fill("11-09-2001");
+      |                               ^ Error: locator.fill: Error: Malformed value
+   87 |
+   88 |         await this.End_Date.fill("");
+   89 |         await this.End_Date.fill("12-10-2002");
+   90 |
+   91 |         console.log('User Ended Date Picker 3: (Select a Date Range)');
+   92 |
+   93 |     }
+   94 |
+   95 |
+   96 |
+   97 |
+   98 |
+   99 |
+  100 |
+  101 |
+  102 | }
+  103 |
+  104 | module.exports = { AutomationTestingPracticeHomePage };
+```

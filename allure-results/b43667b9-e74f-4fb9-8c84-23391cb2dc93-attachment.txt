@@ -1,0 +1,10 @@
+Page Title: Automation Testing Practice
+User is on Home tab
+Home text content: Home
+Home tab Title validation successfully completed
+User enter GUI Elements information
+User enter GUI Elements information successfully
+User click on Date Picker 2 option
+User selected Date Picker 2 option successfully
+[ '11', '9', '2017' ]
+User satrted Date Picker 3: (Select a Date Range)

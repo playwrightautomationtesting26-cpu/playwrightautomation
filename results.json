@@ -1,0 +1,196 @@
+{
+  "config": {
+    "configFile": "D:\\PlaywrightAutomation\\playwright.config.js",
+    "rootDir": "D:/PlaywrightAutomation/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/PlaywrightAutomation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/PlaywrightAutomation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.51.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ClientAppPO.spec.js",
+      "file": "ClientAppPO.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Client App Playwright Test Valid User IPHONE 13 PRO",
+          "ok": false,
+          "tags": [
+            "e2e",
+            "Web"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 79028,
+                  "error": {
+                    "message": "Error: locator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('div li').first() to be visible\u001b[22m\n",
+                    "stack": "Error: locator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('div li').first() to be visible\u001b[22m\n\n    at CartPage.verifyProductIsDisplayed (D:\\PlaywrightAutomation\\pageobjects\\CartPage.js:17:41)\n    at D:\\PlaywrightAutomation\\tests\\ClientAppPO.spec.js:25:24",
+                    "location": {
+                      "file": "D:\\PlaywrightAutomation\\pageobjects\\CartPage.js",
+                      "column": 41,
+                      "line": 17
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\pageobjects\\CartPage.js:17\n\n\u001b[0m \u001b[90m 15 |\u001b[39m\n \u001b[90m 16 |\u001b[39m         \u001b[90m//await this.cartTab.waitFor();\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mcartProducts\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mwaitFor()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mgetProductorLocator(productName)\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m         \u001b[90m// console.log(\" Optional code start \")\u001b[39m\n \u001b[90m 20 |\u001b[39m         \u001b[90m// console.log(this.page.locator(\"h3:has-text('\"+ productName +\"')\").textContent());  // Optional code\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\PlaywrightAutomation\\pageobjects\\CartPage.js",
+                        "column": 41,
+                        "line": 17
+                      },
+                      "message": "Error: locator.waitFor: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('div li').first() to be visible\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\pageobjects\\CartPage.js:17\n\n\u001b[0m \u001b[90m 15 |\u001b[39m\n \u001b[90m 16 |\u001b[39m         \u001b[90m//await this.cartTab.waitFor();\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 17 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mcartProducts\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mwaitFor()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 18 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mgetProductorLocator(productName)\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m         \u001b[90m// console.log(\" Optional code start \")\u001b[39m\n \u001b[90m 20 |\u001b[39m         \u001b[90m// console.log(this.page.locator(\"h3:has-text('\"+ productName +\"')\").textContent());  // Optional code\u001b[39m\u001b[0m\n\u001b[2m    at CartPage.verifyProductIsDisplayed (D:\\PlaywrightAutomation\\pageobjects\\CartPage.js:17:41)\u001b[22m\n\u001b[2m    at D:\\PlaywrightAutomation\\tests\\ClientAppPO.spec.js:25:24\u001b[22m"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "Title of the page: Let's Shop\n"
+                    },
+                    {
+                      "text": "User login successfully\n"
+                    },
+                    {
+                      "text": "Product title: ZARA COAT 3,ADIDAS ORIGINAL,iphone 13 pro\n"
+                    },
+                    {
+                      "text": " Total product count: 3\n"
+                    },
+                    {
+                      "text": "For loop started\n"
+                    },
+                    {
+                      "text": "For loop started\n"
+                    },
+                    {
+                      "text": "For loop started\n"
+                    },
+                    {
+                      "text": "product added to Cart: IPHONE 13 PRO\n"
+                    },
+                    {
+                      "text": "User clicked on Cart tab\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2025-11-20T18:32:34.276Z",
+                  "attachments": [
+                    {
+                      "name": "_prompt-0",
+                      "contentType": "text/markdown",
+                      "body": "IyBJbnN0cnVjdGlvbnMKCi0gRm9sbG93aW5nIFBsYXl3cmlnaHQgdGVzdCBmYWlsZWQuCi0gRXhwbGFpbiB3aHksIGJlIGNvbmNpc2UsIHJlc3BlY3QgUGxheXdyaWdodCBiZXN0IHByYWN0aWNlcy4KLSBQcm92aWRlIGEgc25pcHBldCBvZiBjb2RlIHdpdGggdGhlIGZpeCwgaWYgcG9zc2libGUuCgojIFRlc3QgaW5mbwoKLSBOYW1lOiBDbGllbnQgQXBwIFBsYXl3cmlnaHQgVGVzdCBWYWxpZCBVc2VyIElQSE9ORSAxMyBQUk8KLSBMb2NhdGlvbjogRDpcUGxheXdyaWdodEF1dG9tYXRpb25cdGVzdHNcQ2xpZW50QXBwUE8uc3BlYy5qczo4OjEwCgojIEVycm9yIGRldGFpbHMKCmBgYApFcnJvcjogbG9jYXRvci53YWl0Rm9yOiBUYXJnZXQgcGFnZSwgY29udGV4dCBvciBicm93c2VyIGhhcyBiZWVuIGNsb3NlZApDYWxsIGxvZzoKICAtIHdhaXRpbmcgZm9yIGxvY2F0b3IoJ2RpdiBsaScpLmZpcnN0KCkgdG8gYmUgdmlzaWJsZQoKICAgIGF0IENhcnRQYWdlLnZlcmlmeVByb2R1Y3RJc0Rpc3BsYXllZCAoRDpcUGxheXdyaWdodEF1dG9tYXRpb25ccGFnZW9iamVjdHNcQ2FydFBhZ2UuanM6MTc6NDEpCiAgICBhdCBEOlxQbGF5d3JpZ2h0QXV0b21hdGlvblx0ZXN0c1xDbGllbnRBcHBQTy5zcGVjLmpzOjI1OjI0CmBgYAoKIyBUZXN0IHNvdXJjZQoKYGBgdHMKICAgMSB8IGNvbnN0e2V4cGVjdH0gPXJlcXVpcmUoJ0BwbGF5d3JpZ2h0L3Rlc3QnKTsKICAgMiB8IGNsYXNzIENhcnRQYWdlIHsKICAgMyB8ICAgICBjb25zdHJ1Y3RvcihwYWdlKSB7CiAgIDQgfCAgICAgICAgIHRoaXMucGFnZSA9IHBhZ2U7CiAgIDUgfCAgICAgICAgIHRoaXMuY2FydFByb2R1Y3RzID0gcGFnZS5sb2NhdG9yKCJkaXYgbGkiKTsKICAgNiB8ICAgICAgICAgdGhpcy5wcm9kdWN0c1RleHQgPSBwYWdlLmxvY2F0b3IoIi5jYXJkLWJvZHkgYiIpOwogICA3IHwgICAgICAgICB0aGlzLmNhcnRUYWIgPSBwYWdlLmdldEJ5Um9sZSgibGlzdGl0ZW0iKS5nZXRCeVJvbGUoImJ1dHRvbiIse25hbWU6J0NhcnQnfSk7CiAgIDggfCAgICAgICAgIC8vdGhpcy5jYXJ0VGFiID0gcGFnZS5sb2NhdG9yKCJidXR0b25bcm91dGVybGluayo9J2NhcnQnXSBbY2xhc3MqPSdjYXJ0J10iKTsKICAgOSB8ICAgICAgICAgdGhpcy5jaGVja291dEJ0biA9IHBhZ2UuZ2V0QnlSb2xlKCJidXR0b24iLCB7IG5hbWU6ICdDaGVja291dCcgfSk7CiAgMTAgfCAgICAgICAgIC8vdGhpcy5jaGVja291dEJ0biA9IHBhZ2UubG9jYXRvcigidGV4dD1DaGVja291dCIpOwogIDExIHwgICAgICAgICB0aGlzLm9yZGVycyA9IHBhZ2UubG9jYXRvcigiYnV0dG9uW3JvdXRlcmxpbmsqPSdteW9yZGVycyddIGlbY2xhc3MqPSdoYW5kc2hha2UnXSIpOwogIDEyIHwgICAgIH0KICAxMyB8CiAgMTQgfCAgICAgYXN5bmMgdmVyaWZ5UHJvZHVjdElzRGlzcGxheWVkKHByb2R1Y3ROYW1lKSB7CiAgMTUgfAogIDE2IHwgICAgICAgICAvL2F3YWl0IHRoaXMuY2FydFRhYi53YWl0Rm9yKCk7Cj4gMTcgfCAgICAgICAgIGF3YWl0IHRoaXMuY2FydFByb2R1Y3RzLmZpcnN0KCkud2FpdEZvcigpOwogICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF4gRXJyb3I6IGxvY2F0b3Iud2FpdEZvcjogVGFyZ2V0IHBhZ2UsIGNvbnRleHQgb3IgYnJvd3NlciBoYXMgYmVlbiBjbG9zZWQKICAxOCB8ICAgICAgICAgYXdhaXQgdGhpcy5nZXRQcm9kdWN0b3JMb2NhdG9yKHByb2R1Y3ROYW1lKTsKICAxOSB8ICAgICAgICAgLy8gY29uc29sZS5sb2coIiBPcHRpb25hbCBjb2RlIHN0YXJ0ICIpCiAgMjAgfCAgICAgICAgIC8vIGNvbnNvbGUubG9nKHRoaXMucGFnZS5sb2NhdG9yKCJoMzpoYXMtdGV4dCgnIisgcHJvZHVjdE5hbWUgKyInKSIpLnRleHRDb250ZW50KCkpOyAgLy8gT3B0aW9uYWwgY29kZQogIDIxIHwgICAgICAgICAvLyBjb25zb2xlLmxvZygiIE9wdGlvbmFsIGNvZGUgZW5kICIpCiAgMjIgfCAgICAgICAgIC8vIGNvbnN0IGJvb2wgPSBhd2FpdCB0aGlzLmdldFByb2R1Y3RvckxvY2F0b3IocHJvZHVjdE5hbWUpLnRvQmVWaXNpYmxlKCk7CiAgMjMgfCAgICAgICAgIC8vICBjb25zb2xlLmxvZyhib29sKTsKICAyNCB8ICAgICAgICAgYXdhaXQgdGhpcy5nZXRQcm9kdWN0b3JMb2NhdG9yKHByb2R1Y3ROYW1lKTsKICAyNSB8ICAgICAgICAgY29uc29sZS5sb2cocHJvZHVjdE5hbWUpOwogIDI2IHwgICAgICAgICAvLyBleHBlY3QoYm9vbCkudG9CZVRydXRoeSgpOwogIDI3IHwKICAyOCB8ICAgICB9CiAgMjkgfCAgICAgYXN5bmMgZ2V0UHJvZHVjdG9yTG9jYXRvcihwcm9kdWN0TmFtZSkgewogIDMwIHwgICAgICAgICBjb25zb2xlLmxvZygiVmVyaWZ5IHRoZSBwcm9kdWN0IGRldGFpbHMgIik7CiAgMzEgfCAgICAgICAgIGF3YWl0IHRoaXMucGFnZS5sb2NhdG9yKCJoMzpoYXMtdGV4dCgnIisgcHJvZHVjdE5hbWUrICInKSIpLndhaXRGb3IoKTsKICAzMiB8ICAgICAgICAgY29uc29sZS5sb2codGhpcy5wYWdlLmxvY2F0b3IoImgzOmhhcy10ZXh0KCciKyBwcm9kdWN0TmFtZSArIicpIikudGV4dENvbnRlbnQoKSk7CiAgMzMgfCAgICAgICAgIHJldHVybiB0aGlzLnBhZ2UubG9jYXRvcigiaDM6aGFzLXRleHQoJyIrIHByb2R1Y3ROYW1lICsiJykiKTsKICAzNCB8ICAgICB9CiAgMzUgfAogIDM2IHwgICAgIGFzeW5jIGNoZWNrb3V0KCkgewogIDM3IHwgICAgICAgICBhd2FpdCB0aGlzLmNoZWNrb3V0QnRuLmNsaWNrKCk7CiAgMzggfCAgICAgICAgIGNvbnNvbGUubG9nKCJVc2VyIGNsaWNrIG9uIENoZWNrb3V0IGJ1dHRvbiIpOwogIDM5IHwKICA0MCB8ICAgICB9CiAgNDEgfAogIDQyIHwKICA0MyB8IH0KICA0NCB8CiAgNDUgfCBtb2R1bGUuZXhwb3J0cyA9IHsgQ2FydFBhZ2UgfTsKYGBg"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\PlaywrightAutomation\\test-results\\ClientAppPO-Client-App-Pla-31dc0-st-Valid-User-IPHONE-13-PRO\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\PlaywrightAutomation\\pageobjects\\CartPage.js",
+                    "column": 41,
+                    "line": 17
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8eb22d89bf82429c0323-487c8ccbe3854f928e51",
+          "file": "ClientAppPO.spec.js",
+          "line": 8,
+          "column": 10
+        },
+        {
+          "title": "Client App Playwright Test Valid User ADIDAS ORIGINAL",
+          "ok": true,
+          "tags": [
+            "e2e",
+            "Web"
+          ],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8eb22d89bf82429c0323-91a103ec310d840cb09a",
+          "file": "ClientAppPO.spec.js",
+          "line": 8,
+          "column": 10
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-11-20T18:32:32.845Z",
+    "duration": 92579.56199999999,
+    "expected": 0,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,182 @@
+-----------Javascript Fundamentals for Automation Testing---------------------
+Latest Version: 17.13.0
+Run simple Javascript program:- Go to teminal and commend=>node filename.js
+
+----------------------------------------------------Debug js code---------------------------------------
+1. Via visual studio code- Shift+Ctrl+p ==> Debug npm Script
+It will go package.json file and search script parameter value.
+"script":
+{
+	"test":"npx playwright test tests/webAPIPart1.spec.js --headed"
+}
+
+Note: 
+1. When your script is combined with UI and API both.
+2. If only UI script then use Visual studio terminal - npx playwright test tests/webAPIPart1.spec.js --headed --debug
+
+---------------------------------------------Log each every steps details---------------------------------
+Open the Playwright.config.js file first and write the comment step below-
+1. If we need to Log all -> trace: 'on'
+2. If we need to Log only failure part-> trace: 'retain-on-failure' 
+3. If we don't need any Log-> trace: 'off'
+
+Note:
+1. Finally it will store inside test-results folder (trace.zip file structure) 
+2. If you want to check each and every stepwise then use this URL: https://trace.playwright.dev/
+
+----------------------------------------route----------------------------
+1. route method main used for intercept the request and response both 
+	Methods: - continue, fulfill, request, abort
+2. we can blocked the call ex- we can blocked css call 
+ Ex- 
+	await page.route("**/*.css",route=>route.abort()); // **/*.css -> any URL that should be end with .css extension.
+	await page.route("**/*.{jpg,png,jpeg}",route=>route.abort());
+To track each and every request and response call-	 
+	page.on('request', request=> console.log(request.url()));
+    page.on('response', response=> console.log(response.url(),response.status()));
+3. For more information: https://playwright.dev/docs/api/class-route
+
+
+
+-----------------------------------------retries---------------------------
+1. We use for flaky test scenarios only.
+	Note: we need add this parameter into inside playwright.config1.js file.[ retries: 1 ]
+	Run: npx playwright test tests/ClientAppPO.spec.js --config playwright.config1.js --project=chrome
+2. We will get this result on Flaky tab in test report.
+
+
+-------------------------Serial and Parallel mode-----------------------------
+1. test file will trigger parallel. [ by default 1 worker will take 1 file.]
+	Note: By default playwright support parallel execution.
+3. We can set manually worker where it will disable our default worker feature.[ got to playwright.config1.js file and set workers = 3]
+	Run commend: npx playwright test --config playwright.config1.js --project=chrome
+2. individual test in the file will run in sequence.
+	Run: npx playwright test
+
+test.describe.configure({mode:'parallel'}); // It will run parallely for each test file.
+test.describe.configure({mode: 'serial'}); // it will skip other test if previous test got fail.(Interdependency will check always)
+test.only(" Popup validations",  {tag: ['@e2e','@Web']},  async({page})=>{
+
+    await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+    
+    // await page.goto("https://www.google.co.in/");
+    // await page.goForward();
+    // await page.goBack();
+    await page.pause();
+    await expect(page.locator("#displayed-text")).toBeVisible();
+    await page.locator("#hide-textbox").click();
+    await expect(page.locator("#displayed-text")).toBeHidden();
+    // Dialog/Popup-- listner
+    page.on('dialog',dialog => dialog.accept());
+    await page.locator("#confirmbtn").click();
+
+    //Hover/ MouseHover
+    await page.locator("#mousehover").hover();
+
+    const framePage = await page.frameLocator("#courses-iframe");
+    await framePage.locator("li a[href*='lifetime-access']:visible").click();
+    const textCheck = await framePage.locator(".text h2").textContent();
+    console.log(textCheck.split(" ")[1]);
+    
+});
+
+--------------------------------------------------tag--------------------------------------------------
+Run commend:  npx playwright test --grep '@Web' /'@Api' - using tag name
+
+--------------------------------------skip-----------------------------------------------
+Note: test.skip - use for skipping the test execution
+
+------------------------------headless browser------------------------------------
+Note: 
+1. We need to set the value to headless parameter into config playwright.config.js file. 
+	headless: true 
+2. For execute headed / browser mode- npx playwright test --headed 
+	headless: false 
+
+Execute headless browser using specific config file-
+1. npx playwright test tests/filename.spec.js --config playwright.config1.js
+
+Execute headless browser using specific config file project parameter-
+2.npx playwright test tests/filename.spec.js --config playwright.config1.js --project=chrome
+
+-------------------------------------html report-----------------------------------------
+1. We can set the value -> reporter: 'html' in playwright.config.js file 
+	
+	// @ts-check
+const { devices, chromium } = require('@playwright/test');
+const { trace } = require('console');
+
+const config = {
+  testDir: './tests',
+  /* Maximum time one test can run for */
+  timeout: 90 * 1000,
+  expect: {
+    timeout: 9000
+		 },
+
+   reporter: 'html',
+  //reporter: [['line'], ['allure-playwright']],
+
+  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  use: {
+    browserName: 'chromium',
+    headless: false,
+    screenshot: 'on',
+    trace: 'on',
+    //trace: 'retain-on-failure', //on off
+  },
+
+};
+
+module.exports = config;
+
+2. report will store index.html file in playwright-report folder.
+
+------------------------------------------------Allure Report-----------------------
+URL: https://www.npmjs.com/package/allure-playwright
+1. install allure Plugin- npm install -D allure-playwright
+2.  Then we will the parameter in playwright.config.js -> 
+	reporter: [['line'], ['allure-playwright']],
+	Note: line -> line report, it will generate normal plain text format report and shows how many fail and pass all the details.
+	
+3.	Run commend to generate Allure report:-> npx playwright test --reporter=line,allure-playwright
+4. And once execution is done, then It will automatically created one folder -> allure-results
+5. Then generate Allure Report after the tests are executed: -> allure generate ./allure-results -o ./allure-report
+5. Open the generated report: -> allure open ./allure-report
+
+6. Only tag name: -> npx playwright test --grep '@Web' /'@Api' - using tag name
+7. Execute test and allure report - npx playwright test --grep '@Web' --reporter=line,allure-playwright
+
+
+------------------------------------Execute Custom script ---------------------------------
+1. We can execute our custom script, 
+	Note: go to Package.json file and set script value:
+"scripts": {
+    "regression": "npx playwright test",
+    "webTests": "npx playwright test --grep @web",
+    "APITests": "npx playwright test --grep @API",
+    "SafariNewConfig": "npx playwright test --config playwright.config1.js --projects=safari"
+  },
+  
+2. Run commend :->  npm run webTests
+	Note: It will first go to package.json file and pick the webTests tag and start the execution only webTests tag
+
+
+----------------------------------------Excel JS-------------------------------------------------------
+
+Read, manipulate and write spreadsheet data and styles to XLSX and JSON.
+URL: https://www.npmjs.com/package/exceljs
+Step to crate project on Visual Studio:
+1. open the VS
+2. Create a folder in local system.
+3. click on file and open the folder
+4. run the commend in termal - npm init playwright@latest
+5. run the commend in teminal - npm install exceljs --savedev
+------Execute java script---
+node excelDemo.js
+
+------------------------------------------Jenkins----------------------------------------
+URL: https://www.jenkins.io/download/
+1 download jenkins -- Generic Java package (.war)
+2. in cmd: java -jar jenkins.war
+

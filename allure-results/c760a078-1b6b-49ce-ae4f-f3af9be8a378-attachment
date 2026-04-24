@@ -1,0 +1,69 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Mouse Right Click/Context Click Action page
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:24:1
+
+# Error details
+
+```
+Error: locator.click: Error: strict mode violation: getByText('right click me') resolved to 2 elements:
+    1) <span class="context-menu-one btn btn-neutral">right click me</span> aka getByText('right click me', { exact: true })
+    2) <code class="html hljs xml">…</code> aka getByText('<span class="context-menu-one btn btn-neutral">right click me</span>')
+
+Call log:
+  - waiting for getByText('right click me')
+
+    at DemoApplicationPage.Mouse_Right_Click_OR_Context_Click_Action (D:\PlaywrightAutomation\pageobjects\DemoApplicationPage.js:29:41)
+    at D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:40:25
+```
+
+# Test source
+
+```ts
+   1 | const { expect } = require('@playwright/test');
+   2 |
+   3 | class DemoApplicationPage {
+   4 |
+   5 |     constructor(page) {
+   6 |         this.page = page;
+   7 |         this.Mouse_Hover_Desktops = page.locator("text='Desktops'");
+   8 |         this.Mouse_Hover_Mac = page.locator("text='Mac (1)'");
+   9 |
+  10 |         this.Mouse_Hover_SpiceClub = page.locator("text='SpiceClub'");
+  11 |         this.Mouse_Hover_Benefits = page.locator("text='Benefits'");
+  12 |         this.Right_Click_Me_Hover = page.getByText('right click me');
+  13 |             }
+  14 |
+  15 |     async MouseHoverFunction() {
+  16 |         console.log('User is on Mouse Hover feild')
+  17 |
+  18 |         // await this.Mouse_Hover_Desktops.first().hover();
+  19 |         //await this.Mouse_Hover_Mac.first().click();
+  20 |
+  21 |         await this.Mouse_Hover_SpiceClub.first().hover();
+  22 |         await this.Mouse_Hover_Benefits.first().click();
+  23 |         await this.page.pause();
+  24 |         console.log('Mouse Hover activity is completed')
+  25 |     }
+  26 |
+  27 |     async  Mouse_Right_Click_OR_Context_Click_Action(){
+  28 |         console.log(' User is on Mouse Right Click/Context Click Action page ');
+> 29 |         await this.Right_Click_Me_Hover.click({button: 'right'});
+     |                                         ^ Error: locator.click: Error: strict mode violation: getByText('right click me') resolved to 2 elements:
+  30 |    
+  31 |         this.page.pause();
+  32 |
+  33 |         console.log(' Mouse Right Click/Context Click Action completed ');
+  34 |
+  35 |     }
+  36 |
+  37 | }
+  38 |
+  39 | module.exports = { DemoApplicationPage };
+```

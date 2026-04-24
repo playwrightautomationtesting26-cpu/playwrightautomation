@@ -1,0 +1,15 @@
+Let's Shop
+User click on Login button
+[ 'ZARA COAT 3', 'ADIDAS ORIGINAL', 'IPHONE 13 PRO' ]
+3
+User selected the product
+User click on Cart label
+My Cart details verified successfully
+User Checkout the product - Auto suggestion dropdown
+Product Checkout successfully - Auto suggestion dropdown
+amitava2testing@gmail.com
+amitava2testing@gmail.com
+Order place successfully
+ | 67fd1b3afc76541aad2e98b4 | 
+User click on My Orders label
+My Order summery verified successfully

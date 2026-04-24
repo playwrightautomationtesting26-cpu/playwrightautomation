@@ -1,0 +1,25 @@
+Title of the page: Let's Shop
+User login successfully
+[ 'ZARA COAT 3', 'ADIDAS ORIGINAL', 'IPHONE 13 PRO' ]
+3
+For loop started
+For loop started
+For loop started
+For loop end
+product added to Cart: IPHONE 13 PRO
+User click on Cart tab
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 97546,
+  [Symbol(trigger_async_id_symbol)]: 97071,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 98347,
+  [Symbol(trigger_async_id_symbol)]: 97607,
+  [Symbol(kResourceStore)]: undefined
+}
+locator('h3:has-text(\'IPHONE 13 PRO\')')
+IPHONE 13 PRO
+User click on Checkout button

@@ -1,0 +1,129 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name:  Visual screenshot test
+- Location: D:\PlaywrightAutomation\tests\MoreValidations.spec.js:52:1
+
+# Error details
+
+```
+Error: expect(Buffer).toMatchSnapshot(expected)
+
+  3719 pixels (ratio 0.01 of all image pixels) are different.
+
+Expected: D:\PlaywrightAutomation\tests\MoreValidations.spec.js-snapshots\landing-win32.png
+Received: D:\PlaywrightAutomation\test-results\MoreValidations--Visual-screenshot-test\landing-actual.png
+    Diff: D:\PlaywrightAutomation\test-results\MoreValidations--Visual-screenshot-test\landing-diff.png
+
+    at D:\PlaywrightAutomation\tests\MoreValidations.spec.js:54:37
+```
+
+# Page snapshot
+
+```yaml
+- navigation:
+  - link "About"
+  - link "Store"
+  - link "Gmail"
+  - link "Search for Images": Images
+  - button "Google apps":
+    - img
+  - link "Sign in"
+- img "Google"
+- search:
+  - img
+  - combobox "Search"
+  - button "Search by voice":
+    - img
+  - button "Search by image":
+    - img
+  - button "Google Search"
+  - button "I'm Feeling Lucky"
+- text: "Google offered in:"
+- link "हिन्दी"
+- link "বাংলা"
+- link "తెలుగు"
+- link "मराठी"
+- link "தமிழ்"
+- link "ગુજરાતી"
+- link "ಕನ್ನಡ"
+- link "മലയാളം"
+- link "ਪੰਜਾਬੀ"
+- contentinfo:
+  - text: India
+  - link "Advertising"
+  - link "Business"
+  - link "How Search works"
+  - link "Privacy"
+  - link "Terms"
+  - button "Settings"
+```
+
+# Test source
+
+```ts
+   1 | const {test,expect} = require('@playwright/test');
+   2 |
+   3 | //test.describe.configure({mode:'parallel'});
+   4 | //test.describe.configure({mode: 'serial'});
+   5 | test(" Popup validations",  {tag: ['@e2e','@Web']},  async({page})=>{
+   6 |
+   7 |     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+   8 |     
+   9 |     // await page.goto("https://www.google.co.in/");
+  10 |     // await page.goForward();
+  11 |     // await page.goBack();
+  12 |     await page.pause();
+  13 |     await expect(page.locator("#displayed-text")).toBeVisible();
+  14 |     await page.locator("#hide-textbox").click();
+  15 |     await expect(page.locator("#displayed-text")).toBeHidden();
+  16 |     // Dialog/Popup-- listner
+  17 |     page.on('dialog',dialog => dialog.accept());
+  18 |     await page.locator("#confirmbtn").click();
+  19 |
+  20 |     //Hover/ MouseHover
+  21 |     await page.locator("#confirmbtn").hover();
+  22 |
+  23 |     const framePage = await page.frameLocator("#courses-iframe");
+  24 |     await framePage.locator("li a[href*='lifetime-access']:visible").click();
+  25 |     const textCheck = await framePage.locator(".text h2").textContent();
+  26 |     console.log(textCheck.split(" ")[1]);
+  27 |
+  28 |
+  29 |     
+  30 | });
+  31 |
+  32 | test(" Screenshot & Visula comparision",{tag:['@Web','@smoke']}, async({page})=>{
+  33 |     
+  34 |     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
+  35 |     
+  36 |     await expect(page.locator("#displayed-text")).toBeVisible();
+  37 |     await page.locator("#hide-textbox").click();
+  38 |     await expect(page.locator("#displayed-text")).toBeHidden();
+  39 |     // Dialog/Popup-- listner
+  40 |     page.on('dialog',dialog => dialog.accept());
+  41 |     await page.locator("#confirmbtn").click();
+  42 |
+  43 |     //Hover/ MouseHover
+  44 |     await page.locator("#confirmbtn").hover();
+  45 |     await page.screenshot({path: 'screenshot.png'});
+  46 |     const framePage = page.frameLocator("#courses-iframe");
+  47 |     await framePage.locator("li a[href*='lifetime-access']:visible").click();
+  48 |     const textCheck = await framePage.locator(".text h2").textContent();
+  49 |     console.log(textCheck.split(" ")[1]);
+  50 | });
+  51 |
+  52 | test(" Visual screenshot test", {tag:['@Web','@smoke']}, async({page})=>{
+  53 |     await page.goto("https://www.google.co.in/");
+> 54 |     expect(await page.screenshot()).toMatchSnapshot('landing.png');
+     |                                     ^ Error: expect(Buffer).toMatchSnapshot(expected)
+  55 |
+  56 | });
+  57 |
+  58 |
+```

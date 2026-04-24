@@ -1,0 +1,155 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Hard Assertions vs Soft Assertions
+- Location: D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:194:1
+
+# Error details
+
+```
+Error: Timed out 9000ms waiting for expect(locator).toHaveText(expected)
+
+Locator: locator('.page-title h1')
+Expected string: "yty"
+Received string: "Register"
+Call log:
+  - expect.soft.toHaveText with timeout 9000ms
+  - waiting for locator('.page-title h1')
+    12 × locator resolved to <h1>Register</h1>
+       - unexpected value "Register"
+
+    at D:\PlaywrightAutomation\tests\DemoApplicationPage.spec.js:221:58
+```
+
+# Test source
+
+```ts
+  121 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+  122 |
+  123 |   await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+  124 |   console.log("Page Title: " + await page.title());
+  125 |   await expect(page).toHaveTitle('OrangeHRM');
+  126 |
+  127 |   await page.waitForLoadState('networkidle');
+  128 |
+  129 |   const pagePromise = context.waitForEvent('page');
+  130 |   await page.locator("//a[normalize-space()='OrangeHRM, Inc']").click();
+  131 |
+  132 |   const newPage = await pagePromise;
+  133 |   console.log("Page Title: " + await newPage.title());
+  134 |   await expect(newPage).toHaveTitle('Human Resources Management Software | OrangeHRM HR Software ');
+  135 |
+  136 |   await page.pause();
+  137 |
+  138 |   await demoApplicationPage.Handle_Multiple_Pages_Test()
+  139 |
+  140 | })
+  141 |
+  142 | test.skip('Playwright with Javascript | Assertions', async ({ browser }) => {
+  143 |
+  144 |   const context = await browser.newContext();
+  145 |   const page = await context.newPage();
+  146 |
+  147 |   const poManager = new POManager(page);
+  148 |
+  149 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+  150 |
+  151 |   await page.goto('https://demo.nopcommerce.com/register?returnUrl=%2F');
+  152 |
+  153 |   //10)	expect(page).toHaveURL()                              Page has URL
+  154 |   await expect(page).toHaveURL('https://demo.nopcommerce.com/register?returnUrl=%2F');
+  155 |
+  156 |
+  157 |   //9)	expect(page).toHaveTitle()                            Page has title
+  158 |   console.log("Page Title: " + await page.title());
+  159 |   await expect(page).toHaveTitle('nopCommerce demo store. Register');
+  160 |
+  161 |
+  162 |   //8	expect(locator).toHaveValue()            Input element has value
+  163 |  const EmailInputBox =  await page.locator('#Email');
+  164 |  await EmailInputBox.fill('test@demo.com');
+  165 |  await expect(EmailInputBox).toHaveValue('test@demo.com');
+  166 |
+  167 |
+  168 |   // 7)	expect(locator).toHaveText()             Element matches text   // Check Full text
+  169 |   await expect(await page.locator('.page-title h1')).toHaveText('Register');
+  170 |
+  171 |
+  172 |   // 4)	expect(locator).toContainText()         Element contains text   // Check Partial text
+  173 |  await expect(await page.locator('.page-title h1')).toHaveText('Reg');
+  174 |
+  175 |   //6	expect(locator).toHaveCount()          Dropdown List of elements has given length
+  176 |   const CustomerCurrencyOption = await page.locator('#customerCurrency option');
+  177 |   await expect(CustomerCurrencyOption).toHaveCount(2);
+  178 |
+  179 |   //5)	expect(locator).toHaveAttribute()              Element has attribute
+  180 |   const RegisterButton = await page.locator('#register-button')
+  181 |   await expect(RegisterButton).toHaveAttribute('type','submit');
+  182 |
+  183 |  //3)	expect(locator).toBeVisible()                        Element is visible
+  184 |   const LogoElement = await page.locator('.header-logo');
+  185 |   await expect(LogoElement).toBeVisible();
+  186 |
+  187 |
+  188 |   await page.waitForLoadState('networkidle');
+  189 |
+  190 |
+  191 |
+  192 | })
+  193 |
+  194 | test('Hard Assertions vs Soft Assertions', async ({ browser }) => {
+  195 |
+  196 |   const context = await browser.newContext();
+  197 |   const page = await context.newPage();
+  198 |
+  199 |   const poManager = new POManager(page);
+  200 |
+  201 |   const demoApplicationPage = poManager.getDemoApplicationPage();
+  202 |
+  203 |   await page.goto('https://demo.nopcommerce.com/register?returnUrl=%2F');
+  204 |
+  205 | //   //Hard Assertions
+  206 | //   //10)	expect(page).toHaveURL()                              Page has URL
+  207 | //   await expect(page).toHaveURL('https://demo.nopcommerce.com/register?returnUrl=%2F');
+  208 | //   //9)	expect(page).toHaveTitle()                            Page has title
+  209 | //   console.log("Page Title: " + await page.title());
+  210 | //   await expect(page).toHaveTitle('nopCommerce demo store. Register');
+  211 | //   //8	expect(locator).toHaveValue()            Input element has value
+  212 | //  const EmailInputBox =  await page.locator('#Email');
+  213 | //  await EmailInputBox.fill('test@demo.com');
+  214 | //  await expect(EmailInputBox).toHaveValue('test@demo.com');
+  215 | //   // 7)	expect(locator).toHaveText()             Element matches text   // Check Full text
+  216 | //   await expect(await page.locator('.page-title h1')).toHaveText('Register');
+  217 |
+  218 |
+  219 | //Soft Assertions
+  220 |   // 4)	expect(locator).toContainText()         Element contains text   // Check Partial text
+> 221 |  await expect.soft(await page.locator('.page-title h1')).toHaveText('yty');
+      |                                                          ^ Error: Timed out 9000ms waiting for expect(locator).toHaveText(expected)
+  222 |
+  223 |   //6	expect(locator).toHaveCount()          Dropdown List of elements has given length
+  224 |   const CustomerCurrencyOption = await page.locator('#customerCurrency option');
+  225 |   await expect.soft(CustomerCurrencyOption).toHaveCount(2);
+  226 |
+  227 |   //5)	expect(locator).toHaveAttribute()              Element has attribute
+  228 |   const RegisterButton = await page.locator('#register-button')
+  229 |   await expect.soft(RegisterButton).toHaveAttribute('type','submit');
+  230 |
+  231 |  //3)	expect(locator).toBeVisible()                        Element is visible
+  232 |   const LogoElement = await page.locator('.header-logo');
+  233 |   await expect.soft(LogoElement).toBeVisible();
+  234 |
+  235 |
+  236 |   await page.waitForLoadState('networkidle');
+  237 |
+  238 |
+  239 |
+  240 | })
+  241 |
+  242 |
+```

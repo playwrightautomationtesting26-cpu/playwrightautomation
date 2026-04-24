@@ -1,0 +1,152 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Automation Testing Practice 
+- Location: D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:4:1
+
+# Error details
+
+```
+Error: expect.toHaveText: Error: strict mode violation: locator('[name=\'BookTable\'] tbody tr td') resolved to 24 elements:
+    1) <td>Learn Selenium</td> aka getByRole('cell', { name: 'Learn Selenium' })
+    2) <td>Amit</td> aka getByRole('cell', { name: 'Amit' }).first()
+    3) <td>Selenium</td> aka getByRole('cell', { name: 'Selenium' }).nth(1)
+    4) <td>300</td> aka getByRole('cell', { name: '300' }).first()
+    5) <td>Learn Java</td> aka getByRole('cell', { name: 'Learn Java' })
+    6) <td>Mukesh</td> aka getByRole('cell', { name: 'Mukesh' }).first()
+    7) <td>Java</td> aka getByRole('cell', { name: 'Java', exact: true })
+    8) <td>500</td> aka getByRole('cell', { name: '500' })
+    9) <td>Learn JS</td> aka getByRole('cell', { name: 'Learn JS' })
+    10) <td>Animesh</td> aka getByRole('cell', { name: 'Animesh' })
+    ...
+
+Call log:
+  - expect.toHaveText with timeout 9000ms
+  - waiting for locator('[name=\'BookTable\'] tbody tr td')
+
+    at AutomationTestingPracticeHomePage.Static_Web_Table (D:\PlaywrightAutomation\pageobjects\AutomationTestingPracticeHomePage.js:198:75)
+    at D:\PlaywrightAutomation\tests\AutomationTestingPractice.spec.js:27:5
+```
+
+# Test source
+
+```ts
+   98 |         console.log('User satrted Date Picker 3: (Select a Date Range)');
+   99 |
+  100 |         await this.Start_Date.click();
+  101 |         await this.Start_Date.fill("");
+  102 |         await this.Start_Date.fill('11-9-2001');
+  103 |
+  104 |         await this.End_Date.click();
+  105 |         await this.End_Date.fill("");
+  106 |         await this.End_Date.fill('12-10-2002');
+  107 |
+  108 |         console.log('User Ended Date Picker 3: (Select a Date Range)');
+  109 |
+  110 |     }
+  111 |
+  112 |     async Pagination_Web_Table() {
+  113 |         console.log(' User is on Pagination Web Table');
+  114 |         const table = await this.page.locator('#productTable');
+  115 |
+  116 |         // 1) Total number of Rows and Columns
+  117 |         const Columns = await table.locator('thead tr th');
+  118 |         console.log('Number of Columns: ', await Columns.count());
+  119 |
+  120 |         const Rows = await table.locator('tbody tr');
+  121 |         console.log('Number of Rows: ', await Rows.count());
+  122 |
+  123 |         // 2) Select checkbox for product 4
+  124 |         // const matchedRows = this.Rows.filter({
+  125 |         //     has: this.page.locator('td'),
+  126 |         //     hasText: 'Smartwatch'
+  127 |         // })
+  128 |         // this.matchedRows.locator('input').check();
+  129 |         // await this.page.pause();
+  130 |
+  131 |         //3) Select multiple products by re-usable function 
+  132 |         //await this.selectProducts(Rows, 'Tablet');
+  133 |         //await this.selectProducts(Rows, 'Laptop');
+  134 |         //await this.page.pause();
+  135 |
+  136 |
+  137 |         //4) Print all the products details using loop
+  138 |         // for (let i = 0; i < await Rows.count(); i++) {
+  139 |
+  140 |         //     const Row = Rows.nth(i);
+  141 |         //     const cell = Row.locator('td');
+  142 |
+  143 |         //     for (let j = 0; j < await cell.count() - 1; j++) {
+  144 |         //         console.log(await cell.nth(j).textContent());
+  145 |         //     }
+  146 |         // }
+  147 |
+  148 |         //5) Read data from all the pages in the Table
+  149 |         const pages = await this.page.locator('.pagination li a');
+  150 |         console.log('Number of pages in the Table: ', await pages.count());
+  151 |         for (let p = 0; p < await pages.count(); p++) {
+  152 |             if (p > 0) {
+  153 |                 await pages.nth(p).click();
+  154 |             }
+  155 |
+  156 |             for (let i = 0; i < await Rows.count(); i++) {
+  157 |                 const Row = Rows.nth(i);
+  158 |                 const cell = Row.locator('td');
+  159 |                 for (let j = 0; j < await cell.count() - 1; j++) {
+  160 |                     console.log(await cell.nth(j).textContent());
+  161 |                 }
+  162 |             }
+  163 |             await this.page.pause();
+  164 |         }
+  165 |
+  166 |         console.log('User selcted data on Pagination Web Table');
+  167 |
+  168 |     }
+  169 |
+  170 |     async selectProducts(Rows, name) {
+  171 |         const matchedRows = await Rows.filter({
+  172 |             has: this.page.locator('td'),
+  173 |             hasText: name
+  174 |         })
+  175 |         await matchedRows.locator('input').check();
+  176 |
+  177 |     }
+  178 |
+  179 |     async Static_Web_Table() {
+  180 |
+  181 |         console.log('User is on Static Web Table');
+  182 |         const Table = await this.page.locator("[name='BookTable']");
+  183 |
+  184 |         const Rows = Table.locator('tbody tr');
+  185 |         console.log('Number of Rows: ', await Rows.count());
+  186 |
+  187 |         const Columns = Table.locator('tbody th');
+  188 |         console.log('Number of Columns: ', await Columns.count())
+  189 |
+  190 |         for (let i = 0; i < await Rows.count(); i++) {
+  191 |             const Row = await Rows.nth(i);
+  192 |             const Cell = Row.locator('td');
+  193 |             for (let j = 0; j < await Cell.count(); j++) {
+  194 |                 const CellText = await Cell.nth(j).textContent();
+  195 |                 console.log(CellText);
+  196 |             }
+  197 |         }
+> 198 |         await expect(this.page.locator("[name='BookTable'] tbody tr td")).toHaveText('Javascript');
+      |                                                                           ^ Error: expect.toHaveText: Error: strict mode violation: locator('[name=\'BookTable\'] tbody tr td') resolved to 24 elements:
+  199 |
+  200 |         console.log('User selected Static Web Table data');
+  201 |
+  202 |     }
+  203 |
+  204 |
+  205 |
+  206 |
+  207 | }
+  208 |
+  209 | module.exports = { AutomationTestingPracticeHomePage };
+```

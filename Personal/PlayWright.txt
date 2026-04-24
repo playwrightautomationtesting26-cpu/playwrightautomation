@@ -1,0 +1,95 @@
+----------------------------------Playwright Automation Testing from Scratch with Framework----------------------------
+Playwright is a powerful end-to-end testing framework that enables reliable automation for modern web applications. 
+
+This course will take you on a comprehensive journey, teaching you how to leverage Playwright's capabilities using JavaScript/TypeScript
+to build robust and efficient automation tests from scratch, using a well-structured framework.
+
+Why Playwright? 
+1 Reliable End-to-End Testing-> Playwright's Auto-wait capability ensures reliable and stable end-to-end testing for modern web applications, 
+even in the face of dynamic and complex user interactions.
+
+2 Cross-Browser Compatibility-> Playwright supports all major browsers, including Chromium-based (Chrome and Ege), Firefox, Safari (WebKit),
+ and Opera, allowing you to test your web applications across a wide range of browsers and platforms.  
+ 
+3 Multiplatform Support-> Playwright works seamlessly on Windows, macOS, and Linux, and also supports native mobile emulation for Google Chrome 
+on Android and Safari on iOS, enabling comprehensive testing across different devices and operating systems.
+
+4 Multilingual Flexibility-> Playwright provides language bindings for JavaScript, TypeScript, Java, Python, and C# (.NET), 
+allowing you to choose the programming language that best fits your team's preferences and expertise.
+
+--------------Playwright's Advanced Features----------
+Tracing and Debugging-> Leverage Playwright's built-in tracing and debugging capabilities, including automatic screnshots, test video recording, 
+and comprehensive logging, to simplify the process of identifying and resolving issues in your test suite.
+
+Network Interception-> Utilize Playwright's API testing libraries to intercept and validate network calls within your web application, 
+enabling you to test edge case scenarios and ensure the resilience of your application's network interactions. 
+ 
+Browser Context Management-> Explore Playwright's browser context feature, which allows you to save and transfer browser state across your test suite, 
+improving test efficiency and reducing the overhead of setting up the same browser state for each test case. 
+
+Codegen Tool-> Discover Playwright's codegen tool, which can generate test code by recording your actions, 
+saving you time and effort in creating initial test cases and providing a starting point for further customization.
+
+--------------Course Structure and Approach-----------------
+JavaScript/TypeScript Focus - This course will primarily focus on using JavaScript and TypeScript as the language bindings 
+for building Playwright automation tests. These languages are the most widely used and supported by the Playwright community. 
+
+Comprehensive Coverage - The course is designed to provide a well-rounded understanding of Playwright, covering core web/UI automation concepts, 
+a mix of web and API testing, and advanced framework features to help you build robust and maintainable test suites. 
+
+Beginner-Friendly Approach - For those new to JavaScript or TypeScript, the course includes a dedicated section covering the basics of 
+these languages, ensuring that all participants can follow along and build a solid foundation for their Playwright automation journey. 
+
+ractical and Hands-On - Throughout the course, you'll have the opportunity to apply your learning through practical exercises 
+and real-world examples, helping you develop the skills and confidence to implement Playwright in your own projects.
+
+						-----------------Visual studio--------------
+Step to crate project on Visual Studio:
+1. open the VS
+2. Create a folder in local system.
+3. click on file and open the folder
+4. run the commend in termal - npm init playwright@latest
+
+1. Run the test in termal(Headless): npx playwright test   /  with browser- npx playwright test --headed  / npx playwright test--ui
+	npx playwright test --headed -- debug
+	
+	
+
+## Add the dependency inside Playwright project- npm init Playwright 
+## about_Execution_Policies
+	-- Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+	--Get-ExecutionPolicy
+	--Get-ExecutionPolicy -List
+
+##---------(sampletest.txt)Locator--------------------##
+If id is present
+css-> tagname#id (or) #id
+
+If class attribute is present
+css-> tagname.class (or) .class
+
+write css based on any attribute
+css-> [attribute='value']
+
+write css with traverrsing from parent to child
+css-> parenttagname >> childtagname
+
+if needs to write the lacator based on text
+text=''
+
+## type and fill 2 methods are used for input text fields attribute.
+## await - wait until this locator shown up page.
+## with browser- npx playwright test --headed
+## with debug mood- npx playwright test filename --debug
+
+------Record and play--------
+npx playwright codegen https://www.google.co.in/
+----------For tracing test--------
+https://trace.playwright.dev/
+
+-----------------Another session on Locator--------------------
+URL: https://rahulshettyacademy.com/angularpractice/
+URL: https://rahulshettyacademy.com/seleniumPractise/#/
+URL: https://rahulshettyacademy.com/AutomationPractice/
+
+How to fetch getAttribute value in playwright?----I need to check 

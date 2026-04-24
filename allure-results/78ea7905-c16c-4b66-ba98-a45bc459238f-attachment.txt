@@ -1,0 +1,4 @@
+Page Title: Automation Testing Practice
+User click on Udemy Courses tab
+Udemy Courses title of the page: SDET-QA: Udemy Courses
+User clicked on Udemy Courses tab successfully

@@ -1,0 +1,54 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Demo Open Cart Home Page
+- Location: D:\PlaywrightAutomation\tests\DemoOpenCartHomePage.spec.js:4:1
+
+# Error details
+
+```
+Error: Timed out 9000ms waiting for expect(locator).toHaveTitle(expected)
+
+Locator: locator(':root')
+Expected string: "Your Store"
+Received string: "Just a moment..."
+Call log:
+  - expect.toHaveTitle with timeout 9000ms
+  - waiting for locator(':root')
+    12 × locator resolved to <html dir="ltr" lang="en-US">…</html>
+       - unexpected value "Just a moment..."
+
+    at D:\PlaywrightAutomation\tests\DemoOpenCartHomePage.spec.js:15:23
+```
+
+# Test source
+
+```ts
+   1 | const { test, expect } = require('@playwright/test');
+   2 | const { POManager } = require('../pageobjects/POManager');
+   3 |
+   4 | test('Demo Open Cart Home Page', async({browser})=>{
+   5 |
+   6 |     const context = await browser.newContext();
+   7 |     const page = await context.newPage();
+   8 |
+   9 |     const poManager = new POManager(page);
+  10 |
+  11 |    const demoOpenCartHomePage =  poManager.getDemoOpenCartHomePage();
+  12 |
+  13 |    await page.goto('https://demo.opencart.com/');
+  14 |    console.log("Page Title: " + await page.title());
+> 15 |    await expect(page).toHaveTitle('Your Store');
+     |                       ^ Error: Timed out 9000ms waiting for expect(locator).toHaveTitle(expected)
+  16 |
+  17 |    await page.waitForLoadState('networkidle');
+  18 |
+  19 |
+  20 |    demoOpenCartHomePage.MouseHoverFunction();
+  21 | })
+```

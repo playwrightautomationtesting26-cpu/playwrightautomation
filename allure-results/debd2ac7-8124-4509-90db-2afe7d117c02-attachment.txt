@@ -1,0 +1,44 @@
+Title of the page: Let's Shop
+User login successfully
+[ 'ZARA COAT 3', 'ADIDAS ORIGINAL', 'IPHONE 13 PRO' ]
+3
+For loop started
+For loop started
+For loop end
+product added to Cart: ADIDAS ORIGINAL
+User click on Cart tab
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 110008,
+  [Symbol(trigger_async_id_symbol)]: 109576,
+  [Symbol(kResourceStore)]: undefined
+}
+Promise {
+  <pending>,
+  [Symbol(async_id_symbol)]: 110814,
+  [Symbol(trigger_async_id_symbol)]: 110069,
+  [Symbol(kResourceStore)]: undefined
+}
+locator('h3:has-text(\'ADIDAS ORIGINAL\')')
+ADIDAS ORIGINAL
+User click on Checkout button
+157
+ Afghanistan
+ Albania
+ Algeria
+ American Samoa
+ Anguilla
+ Antarctica
+ Antigua and Barbuda
+ Argentina
+ Armenia
+ Australia
+ Austria
+ Azerbaijan
+ Bahrain
+ Belgium
+ Belize
+ Benin
+ Bolivia
+ Bosnia and Herzegowina
+ Bouvet Island

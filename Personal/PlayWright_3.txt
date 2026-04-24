@@ -1,0 +1,147 @@
+Email :    mentor@rahulshettyacademy.com
+---------------------------------------------------------------TypeScript-------------------
+JavaScript VS TypeScript
+Key Points- 
+[URL: https://playwright.dev/docs/test-typescript]
+TypeScript is a superset of JavaScript, so all valid JavaScript code is also valid TypeScript code.
+TypeScript’s syntax extensions primarily focus on adding type annotations and other features that enhance code quality, readability and maintainability.
+TypeScript = JavaScript + Additional feature
+Ex-> demo.ts => tsc demo.ts => demo.js [at the time of compilation it will automatically create a .js file]
+demo.js => node demo.js [then we need to call this commend]
+Key Differences
+Static Typing: 
+TypeScript checks types during development, catching errors before you run your code. 
+JavaScript is dynamically typed, meaning type errors only surface at runtime.
+
+Strong Typing:
+ TypeScript enforces strict rules about how you use types, preventing you from accidentally mixing incompatible types. 
+JavaScript is more lenient.
+
+Type Definitions: 
+TypeScript allows you to define complex types (interfaces, objects, etc.) for better code organization and understanding.
+
+Tooling:
+Typescript has excellent edition support (autocompletion, type, hints, error highlighting) that significantly improves the development experience compared to plain JavaScript.
+
+Install step: URL: https://www.npmjs.com/package/typescript
+
+For the latest stable version: npm install -D typescript
+Ex Program- 
+let message1 : string = "Hello";
+message1 = "bye";
+console.log(message1);
+
+let age1: number = 20;
+console.log(age1);
+
+let isActive : boolean = false;
+let numberArray : number[] = [1,2, 3];
+
+let data : any = "this could be anything";
+data = 42;
+
+Note: 
+1.	If you not sure about data type then you can use any keyword –
+Ex- let data: any = "this could be anything";
+2.	function/ method-
+Ex- 
+function add(a:number, b:number): number
+{
+    return a+b;
+
+}
+add(3,4);
+
+3.	Ex- Program
+import { expect, type Locator, type Page } from '@playwright/test';
+
+let user: {name:String,age:number,location:string} = {name:"Bob",age:22,location:"DElhi"}
+user.location = "Hydrabd"
+
+class CartPage {
+
+    page : Page;
+    cartProducts : Locator;
+    productsText : Locator;
+    cart : Locator;
+    checkoutBtn : Locator;
+    orders : Locator;
+
+    constructor(page: any) {
+        this.page = page;
+        this.cartProducts = page.locator("div li").first();
+        this.productsText = page.locator(".card-body b");
+        this.cart = page.locator("button[routerlink*='cart'] [class*='cart']");
+        this.checkoutBtn = page.locator("text=Checkout")
+        this.orders = page.locator("button[routerlink*='myorders'] i[class*='handshake']");
+    }
+
+}
+Run ts Script commend: npx playwright test tests/ClientAppPO.spec.ts
+
+
+---------------------------------------------------------------Interview Preparation Questions-------------
+00:21 - Can a JavaScript object hold a function as a property? Explain with an example.
+03:28 - What are anonymous functions in JavaScript? Define their syntax and implementation.
+07:22 - What is the difference between var, const, and let? Explain with an example.
+16:26 - Where are the push, pop, slice, shift, and unshift methods used when accessing array elements?
+23:19 - Is JavaScript Asynchronous? Prove with an example.
+27:53 - What are callback functions in JavaScript?
+38:09 - What are promises in JavaScript? Explain the difference between callback functions and promises with an example.
+49:15 - Create an inheritance relationship between a parent and child class. Invoke the parent constructor from the child class. Create main.js to call parent class methods from a child class object.
+55:21 - From the above code, explain how the super and these keywords help achieve the solution.
+01:00:05 - What is the difference between == and ===?
+01:03:32 - What is the difference between null and undefined in JavaScript?
+01:06:36 - A classic programming interview question that involves using array methods (filter, map, reduce), and JavaScript objects.
+Ans:
+###
+var expenses = [25.50, 17.25, 80, 33.99, 51.75]; 
+var totalExpenses = 0;
+var highestExpense = expenses[0];
+var lowestExpense = expenses[0];
+ 
+// Calculate total expenses
+for (let i = 0; i < expenses.length; i++) {
+    totalExpenses += expenses[i];
+}
+ 
+// Find highest and lowest expenses
+for (let i = 0; i < expenses.length; i++) {
+    if (expenses[i] > highestExpense) {
+        highestExpense = expenses[i];
+    }
+    if (expenses[i] < lowestExpense) {
+        lowestExpense = expenses[i];
+    }
+}
+ 
+console.log("Total Expenses:", totalExpenses);
+console.log("Highest Expense:", highestExpense);
+console.log("Lowest Expense:", lowestExpense);
+
+####
+var studentNames = ["Alice", "Bob", "Charlie"];
+// Add new student at the beginning
+studentNames.unshift("Zoe"); 
+// Remove last student
+studentNames.pop();
+// Sort alphabetically
+studentNames.sort();
+console.log(studentNames);
+
+###
+var productPrices = [45, 89, 32.50, 65.99];
+// Apply 10% discount
+var discountedPrices = productPrices.map(price => price * 0.9);
+// Products under $50
+var affordableProducts = productPrices.filter(price => price < 50);
+// Total cost of affordable products
+var totalCost = affordableProducts.reduce((sum, price) => sum + price, 0);
+console.log(discountedPrices);
+console.log(affordableProducts);
+console.log(totalCost);
+
+
+
+
+

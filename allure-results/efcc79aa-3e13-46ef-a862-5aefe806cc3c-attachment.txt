@@ -1,0 +1,6 @@
+Page Title: Automation Testing Practice
+User is on Mouse Hover feild
+Mouse Hover activity is completed
+Confirmation Alert test 
+Alert message:  Press a button!
+Confirmation Alert test completed

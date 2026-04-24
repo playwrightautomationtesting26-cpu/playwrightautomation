@@ -1,0 +1,4 @@
+Page Title: Automation Testing Practice
+User is on Mouse Hover feild
+Mouse Hover activity is completed
+ User is on Mouse Right Click/Context Click Action page 
